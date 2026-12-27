@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subathon chat commands</title>
+<style>
+:root{
+  --bg:#f4f1f8;--panel:#ffffff;--ink:#1d1a26;--muted:#625c72;--line:#ddd7e8;--accent:#6a3fa0;--chip:#efe8fa;
+  --display:'Chakra Petch',system-ui,sans-serif;--body:'Inter',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14111c;--panel:#1d1929;--ink:#efeaf7;--muted:#a49cb8;--line:#30293f;--accent:#b794f0;--chip:#2b2340;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14111c;--panel:#1d1929;--ink:#efeaf7;--muted:#a49cb8;--line:#30293f;--accent:#b794f0;--chip:#2b2340;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.5}
+h1,h2{font-family:var(--display);text-wrap:balance}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;600&family=JetBrains+Mono:wght@500&display=swap">
+</head>
+<body>
+<style>
+.wrap{max-width:760px;margin:0 auto;padding:32px 16px 56px}
+header h1{font-size:2rem;margin:0 0 6px;letter-spacing:.01em}
+header p{margin:0;color:var(--muted);max-width:60ch}
+.note{margin:20px 0 0;padding:12px 14px;border-left:4px solid var(--accent);background:var(--panel);border-radius:0 8px 8px 0;font-size:.95rem}
+</style>
+<div class="wrap">
+<header>
+  <h1>Subathon chat commands</h1>
+  <p>Type these in chat. Your tickets, gems and XP all come from watching and chatting during the stream.</p>
+  <p class="note">Buying something is real and can't be undone. The first time you try a buy command, the bot warns you. Type the same command again to confirm. Check <b>!shop</b> for current prices.</p>
+</header>
+
+<style>
+section{margin-top:28px}
+section h2{font-size:1.15rem;margin:0 0 10px;color:var(--accent);text-transform:uppercase;letter-spacing:.08em}
+.list{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.row{display:grid;grid-template-columns:minmax(120px,200px) 1fr;gap:6px 16px;padding:12px 14px;border-top:1px solid var(--line);align-items:start}
+.row:first-child{border-top:0}
+.cmd{display:flex;flex-wrap:wrap;gap:6px}
+code{font-family:var(--mono);font-size:.9rem;background:var(--chip);color:var(--ink);padding:2px 8px;border-radius:6px;white-space:nowrap}
+.desc{color:var(--ink)}
+.desc small{display:block;color:var(--muted);margin-top:2px}
+@media (max-width:480px){.row{grid-template-columns:1fr}}
+</style>
+
+<section>
+<h2>Check your stuff</h2>
+<div class="list">
+  <div class="row"><div class="cmd"><code>!tickets</code><code>!t</code></div><div class="desc">Shows how many tickets you have. Use tickets in the shop, to spin the wheel, and on the wheel games.</div></div>
+  <div class="row"><div class="cmd"><code>!gems</code><code>!g</code></div><div class="desc">Shows your gems. Gems are only used to buy extremely powerful items, like revives (see <code>!buyrevive</code>).</div></div>
+  <div class="row"><div class="cmd"><code>!xp</code></div><div class="desc">Shows your XP.</div></div>
+  <div class="row"><div class="cmd"><code>!pieces</code></div><div class="desc">Shows your pieces.</div></div>
+  <div class="row"><div class="cmd"><code>!watchtime</code></div><div class="desc">Shows how long you've watched.</div></div>
+  <div class="row"><div class="cmd"><code>!subs</code></div><div class="desc">Shows your subs.</div></div>
+  <div class="row"><div class="cmd"><code>!bits</code></div><div class="desc">Shows your bits.</div></div>
+  <div class="row"><div class="cmd"><code>!dono</code><code>!donos</code></div><div class="desc">Shows your donations.</div></div>
+</div>
+</section>
+
+<section>
+<h2>Shop</h2>
+<div class="list">
+  <div class="row"><div class="cmd"><code>!shop</code></div><div class="desc">Lists everything for sale with current prices and what's left in stock.</div></div>
+  <div class="row"><div class="cmd"><code>!buygamba</code></div><div class="desc">Costs 1 ticket. The result comes a few seconds later. Win and you get 2 tickets back, lose and the ticket is gone.</div></div>
+  <div class="row"><div class="cmd"><code>!buybox</code></div><div class="desc">Starts at 5 tickets and goes up as supply goes down. Opens a mystery box with a random prize.</div></div>
+  <div class="row"><div class="cmd"><code>!buyboost</code></div><div class="desc">Starts at 5 tickets and goes up as supply goes down. Doubles the XP you earn for 1 hour.</div></div>
+  <div class="row"><div class="cmd"><code>!buyrevive</code></div><div class="desc">Starts at 5 gems and goes up as supply goes down. A revive brings the subathon back if the timer hits zero (see <code>!revive</code>).</div></div>
+  <div class="row"><div class="cmd"><code>!buygiveaway</code></div><div class="desc">Starts a giveaway for chat. It costs you 50 tickets: 40 go to the winner as the prize and 10 are taken as a fee. The bot shows this first and you type <b>yes</b> within 10 seconds to confirm. Everyone else enters with <code>!join</code>.</div></div>
+  <div class="row"><div class="cmd"><code>!spin</code></div><div class="desc">Costs 5 tickets by default. Spins the subathon wheel.</div></div>
+  <div class="row"><div class="cmd"><code>!join</code></div><div class="desc">Enters the giveaway that's currently open.</div></div>
+</div>
+</section>
+
+<section>
+<h2>Wheel games and revive</h2>
+<div class="list">
+  <div class="row"><div class="cmd"><code>!bombcost</code></div><div class="desc">Shows how many subs it takes to disarm the active Time Bomb. When a Time Bomb hits the subathon, chat has 3 minutes to disarm it with subs (gifted subs count too). Disarm it and 1 hour is added to the timer. If it explodes, 4 hours are removed and the cost to disarm resets to 1 sub.</div></div>
+  <div class="row"><div class="cmd"><code>!crack</code></div><div class="desc">Pays 1 ticket into the Time Heist. When a heist starts, chat has 3 minutes to pay the full cost together, one ticket per <code>!crack</code>. It starts at 15 tickets and goes up by 5 after every heist. Crack the vault and 4 hours are added to the timer. Fail and 1 hour is removed. Only works while a heist is active.</div></div>
+  <div class="row"><div class="cmd"><code>!dig</code></div><div class="desc">Pays 1 ticket into the Treasure Hunt. When a dig starts, chat digs for gold together, and every ticket you pay digs the hole one step deeper. Nobody knows how deep the gold is, so nobody knows how many tickets it will take. It could be a few or a lot. Whoever pays the ticket that finally hits the gold wins the whole payout, which can be bigger or smaller than what chat paid in. If the gold isn't found in time, the tunnel collapses, all the tickets are lost and time is taken off the timer. Only works while a dig is active.</div></div>
+  <div class="row"><div class="cmd"><code>!revive</code></div><div class="desc">Uses a revive to save the subathon. Here is how it works. You have to buy a revive with <code>!buyrevive</code> <b>before</b> the timer ends, because you can't buy one at the last second. When the subathon timer hits zero, a 60 second countdown starts and chat announces it, with reminders every 10 seconds. During those 60 seconds, anyone who owns a revive can type <code>!revive</code>. The first one used saves the subathon: 12 hours are added and the timer starts running again. If nobody uses a revive before the 60 seconds run out, the subathon is over. <code>!revive</code> does nothing if you don't own a revive or if the timer isn't at zero.</div></div>
+</div>
+</section>
+
+<section>
+<h2>Stats</h2>
+<div class="list">
+  <div class="row"><div class="cmd"><code>!bombstats</code></div><div class="desc">Time Bomb totals: bombs so far, disarmed and exploded.</div></div>
+  <div class="row"><div class="cmd"><code>!heiststats</code></div><div class="desc">Time Heist totals so far.</div></div>
+  <div class="row"><div class="cmd"><code>!digstats</code></div><div class="desc">Dig totals: digs so far, gold found, and tickets paid in and out.</div></div>
+  <div class="row"><div class="cmd"><code>!subathonstats</code></div><div class="desc">How much time is left on the subathon timer right now.</div></div>
+</div>
+</section>
+</div>
+</body>
+</html>
