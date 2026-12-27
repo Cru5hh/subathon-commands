@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subathon shop</title>
+<meta name="description" content="Live prices and stock for the subathon shop.">
+<style>
+:root{
+--bg:#f4f1f8;--panel:#ffffff;--ink:#1d1a26;--muted:#625c72;--line:#ddd7e8;--accent:#6a3fa0;--chip:#efe8fa;
+--display:'Chakra Petch',system-ui,sans-serif;--body:'Inter',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14111c;--panel:#1d1929;--ink:#efeaf7;--muted:#a49cb8;--line:#30293f;--accent:#b794f0;--chip:#2b2340;color-scheme:dark}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.5}
+h1,h2{font-family:var(--display);text-wrap:balance}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;600&family=JetBrains+Mono:wght@500&display=swap">
+</head>
+<body>
+<style>
+.wrap{max-width:760px;margin:0 auto;padding:32px 16px 56px}
+header h1{font-size:2rem;margin:0 0 6px}
+header p{margin:0;color:var(--muted);max-width:60ch}
+.status{margin:16px 0 0;font-size:.85rem;color:var(--muted)}
+.list{margin-top:24px;display:grid;gap:12px}
+.item{display:grid;grid-template-columns:56px 1fr auto;gap:4px 14px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}
+.ico{font-size:2rem;text-align:center}
+.item h2{margin:0;font-size:1.1rem}
+.item p{margin:2px 0 0;color:var(--muted);font-size:.9rem}
+.item code{font-family:var(--mono);font-size:.85rem;background:var(--chip);padding:2px 8px;border-radius:6px}
+.price{text-align:right;font-family:var(--display);font-size:1.4rem;color:var(--accent);white-space:nowrap}
+.price small{display:block;font-size:.8rem;color:var(--muted);font-family:var(--body)}
+.stock{font-size:.85rem;margin-top:2px}
+.out{color:#b71c1c;font-weight:600}
+.limit{display:block;color:var(--muted);font-size:.8rem;margin-top:2px}
+@media (max-width:480px){.item{grid-template-columns:44px 1fr}.price{grid-column:2;text-align:left}}
+</style>
+<div class="wrap">
+<header>
+<h1>Subathon shop</h1>
+<p>Live prices and stock. Buy in chat with the command shown on each item. Prices go up as supply goes down.</p>
+<p class="status" id="status">Loading...</p>
+</header>
+<div class="list" id="list"></div>
+</div>
+<script>
+var URL="https://docs.google.com/spreadsheets/d/e/2PACX-1vSX7hcXvgTGmSBc4FUW9WaL-RGHkO-_WO6245InbL3k3ZlRVJu67lOUIGSi_q_9KE6eKaAuPmeZjkrL/pub?gid=955324558&single=true&output=csv";
+var ITEMS=[
+{k:"revive",i:"\u2764\uFE0F",n:"Revive",c:"!buyrevive",d:"Brings the subathon back if the timer hits zero."},
+{k:"boost",i:"\u26A1",n:"XP boost",c:"!buyboost",d:"Doubles the XP you earn for 1 hour."},
+{k:"box",i:"\uD83C\uDF81",n:"Mystery box",c:"!buybox",d:"A random prize."},
+{k:"giveaway",i:"\uD83C\uDF89",n:"Giveaway",c:"!buygiveaway",d:"Start a giveaway for chat. Fixed price.",lim:"Stock limit: 5. Doesn't update live."},
+{k:"gamba",i:"\uD83C\uDFB2",n:"Gamba",c:"!buygamba",d:"Win and get 2 tickets back. Fixed price.",lim:"Stock limit: 25. Doesn't update live."},
+{k:"spin",i:"\uD83C\uDFA1",n:"Wheel spin",c:"!spin",d:"Spin the subathon wheel. Fixed price."}
+];
+function parse(t){return t.trim().split(/\r?\n/).slice(1).map(function(l){return l.split(",")});}
+function esc(s){return String(s).replace(/[&<>]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})}
+function render(rows){
+var m={};rows.forEach(function(r){m[r[0]]=r});
+document.getElementById("list").innerHTML=ITEMS.map(function(it){
+var r=m[it.k];var price=r?r[1]:"?",cur=r?r[2]:"",stock=r?parseInt(r[3],10):-1;
+var st="";
+if(!it.lim&&stock>=0){st=stock===0?'<div class="stock out">Sold out</div>':'<div class="stock">'+stock+' left</div>'}
+return '<div class="item"><div class="ico">'+it.i+'</div><div><h2>'+it.n+' <code>'+it.c+'</code></h2><p>'+it.d+'</p>'+(it.lim?'<span class="limit">'+it.lim+'</span>':'')+st+'</div><div class="price">'+esc(price)+'<small>'+esc(cur)+'</small></div></div>';
+}).join("");
+}
+function load(){
+fetch(URL+"&t="+Date.now()).then(function(r){return r.text()}).then(function(t){
+render(parse(t));
+document.getElementById("status").textContent="Updates automatically. Last checked "+new Date().toLocaleTimeString();
+}).catch(function(){document.getElementById("status").textContent="Showing the last known prices. Live update isn't reachable right now, trying again soon."});
+}
+render([["revive","7","gems","0"],["boost","12","tickets","3"],["box","10","tickets","5"],["giveaway","50","tickets","-1"],["gamba","1","tickets","-1"],["spin","5","tickets","-1"]]);load();setInterval(load,45000);
+</script>
+</body>
+</html>
