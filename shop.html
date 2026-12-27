@@ -29,8 +29,8 @@ header p{margin:0 0 6px;color:var(--muted);max-width:60ch}
 .item p{margin:2px 0 0;color:var(--muted);font-size:.9rem}
 .item code{font-family:var(--mono);font-size:.85rem;background:var(--chip);padding:2px 8px;border-radius:6px}
 .price{text-align:right;font-family:var(--display);font-size:1.4rem;color:var(--accent);white-space:nowrap}
-.price small{display:block;font-size:.8rem;color:var(--muted);font-family:var(--body)}
-.up{font-family:var(--body);font-size:.75rem;font-weight:600;color:#e53935;margin-left:6px;vertical-align:middle}
+.price small{display:inline;margin-left:5px;font-size:.8rem;color:var(--muted);font-family:var(--body)}
+.up{font-family:var(--body);font-size:.75rem;font-weight:600;color:#e53935;display:block;margin-top:3px}.rs{font-family:var(--body);font-size:.75rem;color:var(--muted);margin-left:6px}.rs b{color:#e53935;font-weight:600}
 .stock{font-size:.85rem;margin-top:2px}
 .out{color:#e53935;font-weight:600}
 @media (max-width:480px){.item{grid-template-columns:44px 1fr}.price{grid-column:2;text-align:left}}
@@ -62,14 +62,16 @@ var r=m[it.k];var price=r?r[1]:"?",cur=r?r[2]:"",stock=r?parseInt(r[3],10):-1;
 var st="";
 if(stock>=0){st=stock===0?'<div class="stock out">Sold out</div>':'<div class="stock">'+stock+' left</div>'}
 var up="";var p=parseFloat(price);
-if(it.base&&p>it.base){up='<span class="up">+'+Math.round((p-it.base)/it.base*100)+'%</span>'}
-return '<div class="item"><div class="ico">'+it.i+'</div><div><h2>'+it.n+' <code>'+it.c+'</code></h2><p>'+it.d+'</p>'+st+'</div><div class="price">'+esc(price)+up+'<small>'+esc(cur)+'</small></div></div>';
+if(it.base&&p>it.base){up='<span class="up">+'+Math.round((p-it.base)/it.base*100)+'%</span>'+(r&&r[4]?'<span class="rs">resets in <b data-end="'+esc(String(r[4]))+'">--:--</b></span>':'')}
+return '<div class="item"><div class="ico">'+it.i+'</div><div><h2>'+it.n+' <code>'+it.c+'</code></h2><p>'+it.d+'</p>'+st+'</div><div class="price">'+esc(price)+'<small>'+esc(cur)+'</small>'+up+'</div></div>';
 }).join("");
 }
+function tick(){var n=Date.now()/1000;document.querySelectorAll('b[data-end]').forEach(function(b){var s=Math.max(0,Math.round(parseFloat(b.getAttribute('data-end'))-n));b.textContent=Math.floor(s/60)+':'+('0'+(s%60)).slice(-2)})}
+setInterval(tick,1000);
 function load(){
 fetch(URL).then(function(r){return r.json()}).then(function(j){
 if(!j||!j.ok)throw 0;
-render(j.shop);
+render(j.shop);tick();
 document.getElementById("status").textContent="Updates automatically. Last checked "+new Date().toLocaleTimeString();
 }).catch(function(){document.getElementById("status").textContent="Showing the last known prices. Live update isn't reachable right now, trying again soon."});
 }
