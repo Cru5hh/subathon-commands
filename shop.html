@@ -30,7 +30,7 @@ header p{margin:0 0 6px;color:var(--muted);max-width:60ch}
 .item code{font-family:var(--mono);font-size:.85rem;background:var(--chip);padding:2px 8px;border-radius:6px}
 .price{text-align:right;font-family:var(--display);font-size:1.4rem;color:var(--accent);white-space:nowrap}
 .price small{display:block;font-size:.8rem;color:var(--muted);font-family:var(--body)}
-.up{font-family:var(--body);font-size:.75rem;font-weight:600;color:#e53935;margin-right:6px;vertical-align:middle}
+.up{font-family:var(--body);font-size:.75rem;font-weight:600;color:#e53935;margin-left:6px;vertical-align:middle}
 .stock{font-size:.85rem;margin-top:2px}
 .out{color:#e53935;font-weight:600}
 @media (max-width:480px){.item{grid-template-columns:44px 1fr}.price{grid-column:2;text-align:left}}
@@ -63,7 +63,7 @@ var st="";
 if(stock>=0){st=stock===0?'<div class="stock out">Sold out</div>':'<div class="stock">'+stock+' left</div>'}
 var up="";var p=parseFloat(price);
 if(it.base&&p>it.base){up='<span class="up">+'+Math.round((p-it.base)/it.base*100)+'%</span>'}
-return '<div class="item"><div class="ico">'+it.i+'</div><div><h2>'+it.n+' <code>'+it.c+'</code></h2><p>'+it.d+'</p>'+st+'</div><div class="price">'+up+esc(price)+'<small>'+esc(cur)+'</small></div></div>';
+return '<div class="item"><div class="ico">'+it.i+'</div><div><h2>'+it.n+' <code>'+it.c+'</code></h2><p>'+it.d+'</p>'+st+'</div><div class="price">'+esc(price)+up+'<small>'+esc(cur)+'</small></div></div>';
 }).join("");
 }
 function load(){
