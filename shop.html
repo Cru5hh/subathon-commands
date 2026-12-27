@@ -56,17 +56,17 @@ var ITEMS=[
 ];
 function esc(s){return String(s).replace(/[&<>]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})}
 function render(rows){
-var m={};rows.forEach(function(r){m[r[0]]=r});
+var m={};rows.forEach(function(r){m[r[0]]=r});var nd=m.drop?parseFloat(m.drop[1]):0;
 document.getElementById("list").innerHTML=ITEMS.map(function(it){
 var r=m[it.k];var price=r?r[1]:"?",cur=r?r[2]:"",stock=r?parseInt(r[3],10):-1;
 var st="";
 if(stock>=0){st=stock===0?'<div class="stock out">Sold out</div>':'<div class="stock">'+stock+' left</div>'}
 var up="";var p=parseFloat(price);
-if(it.base&&p>it.base){up='<span class="up">+'+Math.round((p-it.base)/it.base*100)+'%</span>'+(r&&r[4]?'<span class="rs">resets in <b data-end="'+esc(String(r[4]))+'">--:--</b></span>':'')}
+if(it.base&&p>it.base){up='<span class="up">+'+Math.round((p-it.base)/it.base*100)+'%</span>'+(nd>0?'<span class="rs">resets in <b data-end="'+String(nd)+'">--:--</b></span>':'')}
 return '<div class="item"><div class="ico">'+it.i+'</div><div><h2>'+it.n+' <code>'+it.c+'</code></h2><p>'+it.d+'</p>'+st+'</div><div class="price">'+esc(price)+'<small>'+esc(cur)+'</small>'+up+'</div></div>';
 }).join("");
 }
-function tick(){var n=Date.now()/1000;document.querySelectorAll('b[data-end]').forEach(function(b){var s=Math.max(0,Math.round(parseFloat(b.getAttribute('data-end'))-n));b.textContent=Math.floor(s/60)+':'+('0'+(s%60)).slice(-2)})}
+function tick(){var n=Date.now()/1000;document.querySelectorAll('b[data-end]').forEach(function(b){var s=Math.round(parseFloat(b.getAttribute('data-end'))-n);s=((s%600)+600)%600;b.textContent=Math.floor(s/60)+':'+('0'+(s%60)).slice(-2)})}
 setInterval(tick,1000);
 function load(){
 fetch(URL).then(function(r){return r.json()}).then(function(j){
