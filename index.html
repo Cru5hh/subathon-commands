@@ -61,23 +61,37 @@ details.pdet{margin:6px 0 0}
 .pdet summary::after{content:" \25BE";font-size:.7rem}
 .pdet[open] summary::after{content:" \25B4"}
 .pdet .pnote{margin:6px 0 0;font-size:.85rem;color:var(--muted);max-width:52ch}
-.morelink{display:inline-block;margin-top:6px;font-size:.78rem;font-weight:700;color:var(--accent);text-decoration:none;border:1px solid var(--accent);border-radius:999px;padding:3px 11px}
+.morelink{position:absolute;right:0;bottom:8px;width:22px;height:22px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:700;font-family:Georgia,serif;font-style:italic;line-height:1;color:var(--accent);text-decoration:none;border:1.5px solid var(--accent);border-radius:50%}
+@keyframes hintring{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 0%,transparent)}50%{box-shadow:0 0 0 7px color-mix(in srgb,var(--accent) 35%,transparent)}}
+@keyframes hinttext{0%,100%{opacity:.15}50%{opacity:1}}
+.morelink::before{content:"Click for more info";position:absolute;right:32px;white-space:nowrap;font-family:system-ui,sans-serif;font-style:normal;font-size:.72rem;font-weight:600;opacity:0;pointer-events:none}
+.item.hint .morelink{animation:hintring 2.6s ease-in-out infinite}
+.item.hint .morelink::before{animation:hinttext 2.6s ease-in-out infinite}
+@media (hover:none){.morelink::before{content:"Tap for more info"}}
+@media (prefers-reduced-motion:reduce){.item.hint .morelink,.item.hint .morelink::before{animation:none}.item.hint .morelink::before{opacity:1}}
 .morelink:hover,.morelink:focus-visible{background:var(--accent);color:#fff;outline:none}
 .row:target{outline:2px solid var(--accent);outline-offset:4px;border-radius:6px;scroll-margin-top:70px}
 .feat{border:2px solid var(--accent);border-radius:12px;padding:6px 18px 0;background:rgba(0,0,0,.02)}
-.feat small{display:block;padding-top:10px;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.feat>small{display:block;padding-top:10px;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
 .feat .item{border-bottom:0}
 .more{margin-top:26px;padding-bottom:6px;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--rule)}
-.item{display:grid;grid-template-columns:44px 1fr auto;gap:2px 16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--rule)}
+.item{position:relative;display:grid;grid-template-columns:44px 1fr auto;gap:2px 16px;align-items:center;padding:16px 0 34px;border-bottom:1px solid var(--rule)}
 .ico{width:44px;height:44px;display:grid;place-items:center;font-weight:700;color:var(--muted);border:1px solid var(--rule);border-radius:50%;overflow:hidden}
 .ico img{width:100%;height:100%;object-fit:contain;display:block}
 .item h2{font-size:1.05rem;font-weight:700}
 .item p{margin:1px 0 0;color:var(--muted);font-size:.93rem}
 .item code{margin-left:6px}
-.price{text-align:right;font-weight:700;font-size:1.25rem;white-space:nowrap}
-.price small{margin-left:4px;font-size:.8rem;color:var(--muted);font-weight:400}
-.was{font-weight:400;font-size:.95rem;color:var(--muted);margin-right:8px}
-.up{font-size:.78rem;font-weight:700;color:var(--red);display:block;margin-top:2px}
+.price{text-align:right;font-weight:800;font-size:2rem;line-height:1.1;white-space:nowrap}
+.price small.cur{cursor:pointer;position:relative;display:inline-block}
+.price small.cur{font-size:1.5rem;line-height:1}
+.price small.cur img{height:1.5rem;width:1.5rem;vertical-align:-.3rem;object-fit:contain}
+.price small.cur em{display:none;position:absolute;right:0;top:-1.6rem;background:var(--ink);color:var(--bg,#fff);font-style:normal;font-size:.75rem;font-weight:600;padding:2px 8px;border-radius:6px;white-space:nowrap}
+.price small.cur.tip em{display:block}
+.price small.cur.noimg{cursor:default}
+.price small{margin-left:6px;font-size:1rem;color:inherit;font-weight:600}
+.was{font-weight:600;font-size:1.3rem;color:inherit;opacity:.8;margin-right:10px;text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:var(--red)}
+.upl{margin-top:2px;font-size:.9rem;white-space:nowrap}
+.up{font-size:.9rem;font-weight:700;color:var(--red)}
 .rs{font-size:.78rem;color:var(--muted);margin-left:6px;font-weight:400}
 .rs b{color:var(--red)}
 .stock{font-size:.88rem;margin-top:2px;color:var(--muted)}
@@ -114,6 +128,12 @@ details.pdet{margin:6px 0 0}
 .pz.done+.pz{border-top:0}
 .tag{display:inline-block;margin-left:8px;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8a6d0b;vertical-align:middle}
 @media (prefers-color-scheme:dark){.tag{color:#e5c04a}.pz.done{border-color:#d9b23a}}
+@keyframes goldsweep{0%,55%{transform:translateX(-120%) skewX(-20deg)}100%{transform:translateX(320%) skewX(-20deg)}}
+@keyframes goldglow{0%,100%{box-shadow:0 0 6px rgba(201,162,39,.35),inset 0 0 0 rgba(255,255,255,0)}50%{box-shadow:0 0 18px rgba(229,192,74,.7),inset 0 0 14px rgba(255,236,160,.25)}}
+.pz.done{position:relative;overflow:hidden;background:linear-gradient(135deg,rgba(229,192,74,.2),rgba(255,236,160,.12) 45%,rgba(201,162,39,.2));animation:goldglow 3.2s ease-in-out infinite}
+.pz.done::after{content:"";position:absolute;top:0;bottom:0;left:0;width:35%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent);transform:translateX(-120%) skewX(-20deg);animation:goldsweep 4s ease-in-out infinite;pointer-events:none}
+.pz.done .tag{text-shadow:0 0 8px rgba(229,192,74,.6)}
+@media (prefers-reduced-motion:reduce){.pz.done,.pz.done::after{animation:none}}
 @media (max-width:480px){.pz{grid-template-columns:1fr}.pz.done{margin:8px -8px;padding:12px 8px}}
 
 /* commands */
@@ -295,6 +315,15 @@ var ITEMS=[
 {k:"gamba",i:"icons/gamba.png",n:"Gamba",c:"!buygamba",d:"Win and get 2 tickets back. Fixed price."}
 ];
 function esc(s){return String(s).replace(/[&<>]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})}
+function curHTML(cur){var k=String(cur).toLowerCase();if(k!=="tickets"&&k!=="gems")return '<small>'+esc(cur)+'</small>';
+return '<small class="cur" tabindex="0" onclick="this.classList.toggle(\'tip\')"><img src="icons/'+k+'.png" alt="'+esc(cur)+'" onerror="this.replaceWith(document.createTextNode(\''+(k==="gems"?"\u{1F48E}":"\u{1F39F}\uFE0F")+'\'))"><em>'+esc(cur)+'</em></small>'}
+var hovI=-1,hintOn=false,hintT=null,T0=Date.now();try{var _t=parseInt(localStorage.getItem('hintT0'),10);if(_t>0)T0=_t;else localStorage.setItem('hintT0',String(T0))}catch(e){}
+function hintOK(){return Date.now()-T0<30000}
+function setHint(){document.querySelectorAll('#list .item').forEach(function(e,i){e.classList.toggle('hint',hintOn&&i===hovI)})}
+document.addEventListener('mouseover',function(ev){var t=ev.target.closest?ev.target.closest('#list .item'):null;var els=Array.prototype.slice.call(document.querySelectorAll('#list .item'));var i=t?els.indexOf(t):-1;if(i===hovI)return;hovI=i;hintOn=false;clearTimeout(hintT);setHint();if(i>=0&&hintOK())hintT=setTimeout(function(){if(!hintOK())return;hintOn=true;setHint()},2500)});
+var io=null,vis={};
+if(window.matchMedia&&matchMedia('(hover:none)').matches&&window.IntersectionObserver){io=new IntersectionObserver(function(es){es.forEach(function(e){vis[e.target.getAttribute('data-i')]=e.isIntersecting});hintOn=false;hovI=-1;clearTimeout(hintT);setHint();hintT=setTimeout(function(){var k=Object.keys(vis).filter(function(x){return vis[x]}).map(Number).sort(function(a,b){return a-b})[0];if(k!==undefined&&hintOK()){hovI=k;hintOn=true;setHint()}},3000)},{threshold:.95})}
+function watchItems(){if(!io)return;vis={};document.querySelectorAll('#list .item').forEach(function(e,i){e.setAttribute('data-i',i);io.observe(e)})}
 function render(rows){
 var m={};rows.forEach(function(r){m[r[0]]=r});
 var out=ITEMS.map(function(it){
@@ -302,10 +331,10 @@ var r=m[it.k];var price=r?r[1]:"…",cur=r?r[2]:"",stock=r?parseInt(r[3],10):-1;
 var st="";var cd={revive:"r",boost:"b",box:"x"}[it.k];var nd=cd&&m["dr"+cd]?parseFloat(m["dr"+cd][1]):0;var rsa=cd&&m["rs"+cd]?parseFloat(m["rs"+cd][1]):0;
 if(stock>=0){st=stock===0?'<div class="stock out">Sold out'+(rsa>0?' \u00b7 back in <b data-end="'+rsa+'">--:--</b>':'')+'</div>':'<div class="stock">'+stock+' left</div>'}
 var up="";var was="";var p=parseFloat(price);
-if(it.base&&p>it.base){was='<s class="was">'+it.base+'</s>';up='<span class="up">price up \u00b7 +'+Math.round((p-it.base)/it.base*100)+'%</span>'+(nd>0?'<span class="rs">resets in <b data-end="'+nd+'">--:--</b></span>':'')}
-return '<div class="item"><div class="ico"><img src="'+it.i+'" alt="" onerror="this.replaceWith(document.createTextNode(\''+it.n.charAt(0)+'\'))"></div><div><h2>'+it.n+' <code>'+it.c+'</code></h2><p>'+it.d+'</p><a class="morelink" href="#cmd-'+it.c.replace('!','')+'">Click for more</a>'+st+'</div><div class="price">'+was+esc(price)+'<small>'+esc(cur)+'</small>'+up+'</div></div>';
+if(it.base&&p>it.base){was='<s class="was">'+it.base+'</s>';up='<div class="upl"><span class="up">+'+Math.round((p-it.base)/it.base*100)+'%</span>'+(nd>0?'<span class="rs">resets in <b data-end="'+nd+'">--:--</b></span>':'')+'</div>'}
+return '<div class="item"><div class="ico"><img src="'+it.i+'" alt="" onerror="this.replaceWith(document.createTextNode(\''+it.n.charAt(0)+'\'))"></div><div><h2>'+it.n+' <code>'+it.c+'</code></h2><p>'+it.d+'</p>'+'<a class="morelink" href="#cmd-'+it.c.replace('!','')+'" title="More info" aria-label="More info about '+it.n+'">i</a>'+st+'</div><div class="price">'+was+esc(price)+''+curHTML(cur)+''+up+'</div></div>';
 });
-document.getElementById("list").innerHTML='<div class="feat"><small>Main way to spend tickets</small>'+out[0]+'</div><div class="more">More in the shop</div>'+out.slice(1).join("");
+document.getElementById("list").innerHTML='<div class="feat"><small>Main way to spend tickets</small>'+out[0]+'</div><div class="more">More in the shop</div>'+out.slice(1).join("");setHint();watchItems();
 }
 function tick(){var n=Date.now()/1000;document.querySelectorAll('b[data-end]').forEach(function(b){var s=Math.round(parseFloat(b.getAttribute('data-end'))-n);if(s<0)s=0;b.textContent=Math.floor(s/60)+':'+('0'+(s%60)).slice(-2)})}
 setInterval(tick,1000);
@@ -313,7 +342,7 @@ function load(){
 fetch(URL).then(function(r){return r.json()}).then(function(j){
 if(!j||!j.ok)throw 0;
 render(j.shop);tick();
-renderPuzzle(j.puzzle||[]);
+renderPuzzle(DEMO_PUZZLE?DEMO_ROWS:(j.puzzle||[]));if(DEMO_PUZZLE){document.getElementById('pzstatus').textContent='Sample names shown for testing.'}
 document.getElementById("status").textContent="Updates automatically. Last checked "+new Date().toLocaleTimeString();
 }).catch(function(){document.getElementById("status").textContent="Showing the last known prices. Live update isn't reachable right now, trying again soon."});
 }
@@ -322,6 +351,8 @@ document.getElementById("status").textContent="Updates automatically. Last check
    Feed row: [name, piece1, piece2, piece3, finishOrder]. finishOrder 1 = the first viewer to finish (grand prize).
    Piece pictures: icons/piece1.png, piece2.png, piece3.png (number circle until they exist). */
 var PIECES=["Piece 1","Piece 2","Piece 3"];
+var DEMO_PUZZLE=true; /* TEMP: shows sample viewers for testing. Set to false before launch. */
+var DEMO_ROWS=[["cru5h",3,2,4,1],["feederle",2,1,2,2],["misterk_qc",1,1,1,3],["cyanidesugar",4,3,1,4],["crush",2,2,3,5],["fossabot",3,2,0,0],["luna_plays",1,2,0,0],["ghostface99",2,0,0,0],["alpha_wolf",0,0,1,0]];
 function renderPuzzle(feed){
 var el=document.getElementById("puzlist");
 var rows=feed.map(function(r){var c=[Number(r[1])||0,Number(r[2])||0,Number(r[3])||0];var have=c.filter(function(n){return n>0}).length;var fo=Number(r[4])||0;return {n:String(r[0]),c:c,h:have,o:have===3?(fo||9999):0}}).filter(function(r){return r.h>0});
@@ -339,7 +370,7 @@ var goldRow=win?[win]:[];
 var silver=full.filter(function(r){return r!==win});
 el.innerHTML=goldRow.map(function(r){return row(r,true)}).join("")+(silver.length?'<div class="silvergrp"><div class="sgl">Completed the set</div>'+silver.map(function(r){return row(r,false)}).join("")+'</div>':'')+rest.map(function(r){return row(r,false)}).join("");
 }
-render([]);renderPuzzle([]);load();setInterval(load,30000);
+render([]);renderPuzzle(DEMO_PUZZLE?DEMO_ROWS:[]);load();setInterval(load,30000);
 </script>
 </body>
 </html>
