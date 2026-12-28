@@ -27,7 +27,11 @@ h1,h2,h3{font-family:inherit;margin:0;text-wrap:balance}
 .hero h1{font-size:2.4rem;font-weight:700;letter-spacing:-.025em;line-height:1.1}
 .hero p{margin:8px 0 0;color:var(--muted)}
 
-.page-section{padding-top:56px;scroll-margin-top:52px}
+.page-section{display:none;padding-top:28px;scroll-margin-top:60px}
+.page-section.on{display:block}
+.hero.small{padding-top:20px}
+.hero.small p{display:none}
+.hero.small h1{font-size:1.5rem}
 .page-section>h2.title{font-size:1.5rem;font-weight:700;letter-spacing:-.015em}
 .page-section>p.lead{margin:6px 0 0;color:var(--muted);max-width:58ch}
 .note{margin:20px 0 0;max-width:58ch}
@@ -48,7 +52,7 @@ h1,h2,h3{font-family:inherit;margin:0;text-wrap:balance}
 @media (max-width:480px){.step{grid-template-columns:36px 1fr;gap:0 12px}.step .n{width:36px;height:36px}.step h3{line-height:36px;font-size:1.15rem}}
 /* shop: lifted panel, its own area */
 #shop{margin-top:40px;padding:28px 28px 12px;background:var(--panel);border:1px solid var(--rule);border-radius:14px;box-shadow:0 1px 2px rgba(30,28,25,.06),0 12px 32px -8px rgba(30,28,25,.18)}
-#shop+.page-section{padding-top:64px}
+
 @media (prefers-color-scheme:dark){#shop{box-shadow:0 1px 2px rgba(0,0,0,.4),0 12px 32px -8px rgba(0,0,0,.6)}}
 @media (max-width:480px){#shop{padding:20px 16px 4px;border-radius:12px}}
 .shoplist .item:last-child{border-bottom:0}
@@ -193,7 +197,7 @@ footer{margin-top:64px;color:var(--muted);font-size:.88rem}
 <!-- ============ HOW IT WORKS ============ -->
 <section class="page-section" id="how" data-sub="Earn, spend, and the timer" data-nav="How it works">
   <h2 class="title">How it works</h2>
-  <p class="lead">Support the stream, earn rewards, spend them in the shop. Details are in the Shop and Commands sections below.</p>
+  <p class="lead">Support the stream, earn rewards, spend them in the shop. Details are on the Shop and Commands pages.</p>
   <div class="steps">
 
     <div class="step">
@@ -204,14 +208,14 @@ footer{margin-top:64px;color:var(--muted);font-size:.88rem}
           <div><b>Gems</b><span>Rarer. Used for revives.</span></div>
           <div><b>XP</b><span>Builds your level.</span></div>
         </div>
-        <p>You earn them by watching, subscribing, gifting subs, cheering bits and tipping. Bigger support earns more. Chat commands are listed in the Commands section below.</p>
+        <p>You earn them by watching, subscribing, gifting subs, cheering bits and tipping. Bigger support earns more. Chat commands are listed on the Commands page.</p>
       </div>
     </div>
 
     <div class="step">
       <div class="n">2</div><h3>Spend them in the shop</h3>
       <div class="body">
-        <p>The main way to spend tickets is to spin the wheel. You can also buy items like revives, XP boosts and mystery boxes. More info is in the Shop section below.</p>
+        <p>The main way to spend tickets is to spin the wheel. You can also buy items like revives, XP boosts and mystery boxes. More info is on the Shop page.</p>
       </div>
     </div>
 
@@ -366,23 +370,31 @@ footer{margin-top:64px;color:var(--muted);font-size:.88rem}
 <script>
 /* give every command row an id so shop items can link straight to it */
 document.querySelectorAll('.row .cmd code').forEach(function(c){var r=c.closest('.row');if(r&&!r.id){r.id='cmd-'+c.textContent.replace('!','').trim()}});
-/* top menu: one chip per section */
+/* separate pages: one section at a time, switched by the link (#shop, #commands ...) */
 (function(){
   var nav=document.getElementById("nav");
-  document.querySelectorAll("section.page-section[data-nav]").forEach(function(s){
-    var a=document.createElement("a");a.href="#"+s.id;a.textContent=s.getAttribute("data-nav");nav.appendChild(a);
-  });
+  var secs=[].slice.call(document.querySelectorAll("section.page-section[data-nav]"));
+  var home=document.createElement("a");home.href="#home";home.textContent="Home";nav.appendChild(home);
   var big=document.getElementById("big");
-  document.querySelectorAll("section.page-section[data-nav]").forEach(function(s){
+  secs.forEach(function(s){
+    var a=document.createElement("a");a.href="#"+s.id;a.textContent=s.getAttribute("data-nav");nav.appendChild(a);
     var b=document.createElement("a");b.href="#"+s.id;
     b.innerHTML="<b>"+s.getAttribute("data-nav")+"</b><span>"+(s.getAttribute("data-sub")||"")+"</span>";big.appendChild(b);
-    var t=document.createElement("a");t.className="totop";t.href="#top";t.textContent="\u2191 Back to top";s.appendChild(t);
+    var t=document.createElement("a");t.className="totop";t.href="#home";t.textContent="\u2190 Back to menu";s.appendChild(t);
   });
-  if("IntersectionObserver" in window){
-    var links=nav.querySelectorAll("a");
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(l){l.classList.toggle("cur",l.getAttribute("href")==="#"+e.target.id)})}})},{rootMargin:"-30% 0px -60% 0px"});
-    document.querySelectorAll("section.page-section[data-nav]").forEach(function(s){io.observe(s)});
+  var links=nav.querySelectorAll("a");
+  function route(){
+    var h=(location.hash||"").slice(1),target=null,row=null;
+    secs.forEach(function(s){if(s.id===h)target=s});
+    if(!target&&h){var el=document.getElementById(h);if(el){target=el.closest("section.page-section");row=el}}
+    secs.forEach(function(s){s.classList.toggle("on",s===target)});
+    big.style.display=target?"none":"";
+    document.querySelector(".hero").classList.toggle("small",!!target);
+    var cur=target?"#"+target.id:"#home";
+    links.forEach(function(l){l.classList.toggle("cur",l.getAttribute("href")===cur)});
+    if(row){row.scrollIntoView()}else{window.scrollTo(0,0)}
   }
+  window.addEventListener("hashchange",route);route();
 })();
 
 /* shop: live prices. To add or change an item, edit the ITEMS list.
@@ -416,7 +428,7 @@ var st="";var cd={revive:"r",boost:"b",box:"x"}[it.k];var nd=cd&&m["dr"+cd]?pars
 var soldout="";if(stock>=0){if(stock===0){soldout='<div class="stock out">Sold out'+(rsa>0?'<br><span class="rs">back in <b data-end="'+rsa+'">--:--</b></span>':'')+'</div>'}else{st='<div class="stock">'+stock+' left</div>'}}
 var up="";var was="";var p=parseFloat(price);
 if(it.base&&p>it.base){was='<s class="was">'+it.base+'</s>';up='<div class="upl"><span class="up">+'+Math.round((p-it.base)/it.base*100)+'%</span>'+(nd>0?'<span class="rs">resets in <b data-end="'+nd+'">--:--</b></span>':'')+'</div>'}
-return '<div class="item"><div class="ico"><img src="'+it.i+'" alt="" onerror="this.replaceWith(document.createTextNode(\''+it.n.charAt(0)+'\'))"></div><div><h2>'+it.n+' <code>'+it.c+'</code></h2>'+'<a class="morelink" href="#cmd-'+it.c.replace('!','')+'" title="More info" aria-label="More info about '+it.n+'">'+EYE+'</a>'+st+'</div><div class="price">'+(stock===0?soldout:was+esc(price)+''+curHTML(cur)+''+up)+'</div></div>';
+return '<div class="item"><div class="ico"><img src="'+it.i+'" alt="" onerror="this.replaceWith(document.createTextNode(\''+it.n.charAt(0)+'\'))"></div><div><h2>'+it.n+' <code>'+it.c+'</code></h2>'+'<a class="morelink" href="#cmd-'+it.c.replace('!','')+'" title="More info" aria-label="More info about '+it.n+'">i</a>'+st+'</div><div class="price">'+(stock===0?soldout:was+esc(price)+''+curHTML(cur)+''+up)+'</div></div>';
 });
 document.getElementById("list").innerHTML='<div class="feat"><small>Main way to spend tickets</small>'+out[0]+'</div><div class="more">More in the shop</div>'+out.slice(1).join("");setHint();watchItems();
 }
