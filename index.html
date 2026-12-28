@@ -68,7 +68,7 @@ details.pdet{margin:6px 0 0}
 .pdet summary::after{content:" \25BE";font-size:.7rem}
 .pdet[open] summary::after{content:" \25B4"}
 .pdet .pnote{margin:6px 0 0;font-size:.85rem;color:var(--muted);max-width:52ch}
-.morelink{position:absolute;right:0;bottom:8px;width:22px;height:22px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:700;font-family:Georgia,serif;font-style:italic;line-height:1;color:var(--accent);text-decoration:none;border:1.5px solid var(--accent);border-radius:50%}
+.morelink{position:absolute;right:0;bottom:8px;width:22px;height:22px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;line-height:1;color:var(--accent);text-decoration:none;border:1.5px solid var(--accent);border-radius:50%}
 @keyframes hintring{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 0%,transparent)}50%{box-shadow:0 0 0 7px color-mix(in srgb,var(--accent) 35%,transparent)}}
 @keyframes hinttext{0%,100%{opacity:.15}50%{opacity:1}}
 .morelink::before{content:"Click for more info";position:absolute;right:32px;white-space:nowrap;font-family:system-ui,sans-serif;font-style:normal;font-size:.72rem;font-weight:600;opacity:0;pointer-events:none}
@@ -82,7 +82,7 @@ details.pdet{margin:6px 0 0}
 .feat>small{display:block;padding-top:10px;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
 .feat .item{border-bottom:0}
 .more{margin-top:26px;padding-bottom:6px;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--rule)}
-.item{position:relative;display:grid;grid-template-columns:44px 1fr auto;gap:2px 16px;align-items:center;padding:16px 0 34px;border-bottom:1px solid var(--rule)}
+.item{position:relative;display:grid;grid-template-columns:44px 1fr auto;gap:2px 16px;align-items:center;padding:12px 0 32px;border-bottom:1px solid var(--rule)}
 .ico{width:44px;height:44px;display:grid;place-items:center;font-weight:700;color:var(--muted);border:1px solid var(--rule);border-radius:50%;overflow:hidden}
 .ico img{width:100%;height:100%;object-fit:contain;display:block}
 .item h2{font-size:1.05rem;font-weight:700}
@@ -153,6 +153,20 @@ code{font-family:'JetBrains Mono',ui-monospace,Consolas,monospace;font-size:.86r
 @media (max-width:480px){.row{grid-template-columns:1fr}}
 
 footer{margin-top:64px;color:var(--muted);font-size:.88rem}
+
+/* leaderboard tabs */
+.tabs{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.tab{font:inherit;font-weight:700;font-size:.95rem;padding:7px 18px;border-radius:999px;border:1px solid var(--rule);background:var(--panel);color:var(--muted);cursor:pointer}
+.tab.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.tab:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tabpanel{margin-top:14px}
+.tabpanel[hidden]{display:none}
+.how{margin-top:28px}
+.how>summary{cursor:pointer;font-weight:700;font-size:1.05rem}
+.lbrow{display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--rule)}
+.lbrow .rk{font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums}
+.lbrow .nm{font-weight:700}.lbrow .sc{font-variant-numeric:tabular-nums;font-weight:700}
+.lbempty{padding:18px 0;color:var(--muted)}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Karla:wght@400;700&family=JetBrains+Mono:wght@500&display=swap">
 </head>
@@ -220,21 +234,28 @@ footer{margin-top:64px;color:var(--muted);font-size:.88rem}
   <div class="shoplist" id="list"></div>
 </section>
 
-<!-- ============ PUZZLE ============ -->
-<section class="page-section" id="puzzle" data-sub="Who has which pieces" data-nav="Puzzle">
-  <h2 class="title">Puzzle</h2>
-  <p class="lead">Collect all 3 pieces to complete the set. Closest to done is at the top. Viewers with pieces are listed by their chat name.</p>
-  <div class="grand" id="grand"></div>
-  <p class="status" id="pzstatus"></p>
-  <div class="puzlist" id="puzlist"></div>
-</section>
+<!-- ============ LEADERBOARDS ============ -->
+<section class="page-section" id="leaderboard" data-sub="Puzzle, XP and Quests" data-nav="Leaderboards">
+  <h2 class="title">Leaderboards</h2>
+  <div class="tabs" role="tablist">
+    <button class="tab on" role="tab" data-tab="puzzle" aria-selected="true">Puzzle</button>
+    <button class="tab" role="tab" data-tab="xp" aria-selected="false">XP</button>
+    <button class="tab" role="tab" data-tab="quests" aria-selected="false">Quests</button>
+  </div>
 
-<!-- ============ XP ============ -->
-<section class="page-section" id="xp" data-sub="Levels and how to earn XP" data-nav="XP">
-  <h2 class="title">XP and levels</h2>
-  <p class="lead">XP builds your level. Type <code>!xp</code> in chat to see yours. The max level is 30.</p>
+  <div class="tabpanel" id="tab-puzzle">
+    <p class="lead">Collect all 3 pieces to complete the set. Closest to done is at the top. Viewers with pieces are listed by their chat name.</p>
+    <div class="grand" id="grand"></div>
+    <p class="status" id="pzstatus"></p>
+    <div class="puzlist" id="puzlist"></div>
+  </div>
 
-  <div class="group">
+  <div class="tabpanel" id="tab-xp" hidden>
+    <p class="lead">XP builds your level. Type <code>!xp</code> in chat to see yours. The max level is 30.</p>
+    <p class="status" id="xpstatus"></p>
+    <div class="puzlist" id="xplist"></div>
+    <details class="how" open><summary>How XP works</summary>
+<div class="group">
   <h3>Ways to earn XP</h3>
   <table class="xptbl">
     <tr><th>What you do</th><th>XP</th></tr>
@@ -270,12 +291,18 @@ footer{margin-top:64px;color:var(--muted);font-size:.88rem}
   <h3>What levels give you</h3>
   <p class="lead" style="margin:6px 0 0;color:var(--muted);max-width:58ch">Level perks are coming soon.<span class="soon">Coming soon</span></p>
   </div>
-</section>
 
-<!-- ============ QUESTS ============ -->
-<section class="page-section" id="quests" data-sub="Missions for bonus XP" data-nav="Quests">
-  <h2 class="title">Quests<span class="soon">Coming soon</span></h2>
-  <p class="lead">Quests are small missions you can finish during the stream for bonus XP. The list and rewards will show up here when they go live.</p>
+    </details>
+  </div>
+
+  <div class="tabpanel" id="tab-quests" hidden>
+    <p class="lead">Quests are small missions you can finish during the stream for bonus XP.<span class="soon">Coming soon</span></p>
+    <p class="status" id="qstatus"></p>
+    <div class="puzlist" id="qlist"></div>
+    <details class="how" open><summary>How quests work</summary>
+      <div class="group"><p class="lead" style="margin:6px 0 0;color:var(--muted);max-width:58ch">Finish a quest to earn bonus XP. The list of quests and their rewards will show up here when they go live.</p></div>
+    </details>
+  </div>
 </section>
 
 <!-- ============ COMMANDS ============ -->
@@ -362,6 +389,7 @@ document.querySelectorAll('.row .cmd code').forEach(function(c){var r=c.closest(
    Icons: drop a picture in the "icons" folder with the name shown in i:"..." (png, svg or webp).
    Until the file exists, a plain letter box shows instead. */
 var URL="https://script.google.com/macros/s/AKfycbzEu_y9MNgDO_yz3nnV55hqjN_aRrH1INyyTFI8Ap3VODbEzUYhZvoPXrXN0312_zSH/exec";
+var EYE='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3"/></svg>';
 var ITEMS=[
 {k:"spin",i:"icons/spin.png",n:"Wheel spin",c:"!spin",d:"Spin the subathon wheel."},
 {k:"revive",base:5,i:"icons/revive.png",n:"Revive",c:"!buyrevive",d:"Brings the subathon back if the timer hits zero."},
@@ -388,7 +416,7 @@ var st="";var cd={revive:"r",boost:"b",box:"x"}[it.k];var nd=cd&&m["dr"+cd]?pars
 var soldout="";if(stock>=0){if(stock===0){soldout='<div class="stock out">Sold out'+(rsa>0?'<br><span class="rs">back in <b data-end="'+rsa+'">--:--</b></span>':'')+'</div>'}else{st='<div class="stock">'+stock+' left</div>'}}
 var up="";var was="";var p=parseFloat(price);
 if(it.base&&p>it.base){was='<s class="was">'+it.base+'</s>';up='<div class="upl"><span class="up">+'+Math.round((p-it.base)/it.base*100)+'%</span>'+(nd>0?'<span class="rs">resets in <b data-end="'+nd+'">--:--</b></span>':'')+'</div>'}
-return '<div class="item"><div class="ico"><img src="'+it.i+'" alt="" onerror="this.replaceWith(document.createTextNode(\''+it.n.charAt(0)+'\'))"></div><div><h2>'+it.n+' <code>'+it.c+'</code></h2><p>'+it.d+'</p>'+'<a class="morelink" href="#cmd-'+it.c.replace('!','')+'" title="More info" aria-label="More info about '+it.n+'">i</a>'+st+'</div><div class="price">'+(stock===0?soldout:was+esc(price)+''+curHTML(cur)+''+up)+'</div></div>';
+return '<div class="item"><div class="ico"><img src="'+it.i+'" alt="" onerror="this.replaceWith(document.createTextNode(\''+it.n.charAt(0)+'\'))"></div><div><h2>'+it.n+' <code>'+it.c+'</code></h2>'+'<a class="morelink" href="#cmd-'+it.c.replace('!','')+'" title="More info" aria-label="More info about '+it.n+'">'+EYE+'</a>'+st+'</div><div class="price">'+(stock===0?soldout:was+esc(price)+''+curHTML(cur)+''+up)+'</div></div>';
 });
 document.getElementById("list").innerHTML='<div class="feat"><small>Main way to spend tickets</small>'+out[0]+'</div><div class="more">More in the shop</div>'+out.slice(1).join("");setHint();watchItems();
 }
@@ -427,6 +455,26 @@ var silver=full.filter(function(r){return r!==win});
 el.innerHTML=goldRow.map(function(r){return row(r,true)}).join("")+(silver.length?'<div class="silvergrp"><div class="sgl">Completed the set</div>'+silver.map(function(r){return row(r,false)}).join("")+'</div>':'')+rest.map(function(r){return row(r,false)}).join("");
 }
 render([]);renderPuzzle(DEMO_PUZZLE?DEMO_ROWS:[]);load();setInterval(load,30000);
+
+/* leaderboard tabs */
+document.querySelectorAll('.tab').forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-tab');document.querySelectorAll('.tab').forEach(function(x){var on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-selected',on)});document.querySelectorAll('.tabpanel').forEach(function(p){p.hidden=p.id!=='tab-'+t})})});
+/* XP and Quests leaderboards: read from a feed. Leave a URL empty until the feed exists; the page then shows "goes live soon".
+   XP feed rows: [name, xp, level]. Quests feed rows: [name, questsDone]. Refreshed about every 20 minutes. */
+var XP_FEED_URL="";
+var QUEST_FEED_URL="";
+function renderBoard(listId,statusId,rows,fmt){
+var el=document.getElementById(listId),st=document.getElementById(statusId);
+if(!rows||!rows.length){el.innerHTML='<p class="lbempty">This leaderboard goes live soon. Check back later.</p>';st.textContent='';return}
+el.innerHTML=rows.map(function(r,i){return '<div class="lbrow"><span class="rk">'+(i+1)+'</span><span class="nm">'+esc(r[0])+'</span><span class="sc">'+fmt(r)+'</span></div>'}).join('');
+st.textContent='Updates about every 20 minutes. Last checked '+new Date().toLocaleTimeString();
+}
+function loadBoards(){
+[[XP_FEED_URL,'xplist','xpstatus',function(r){return Number(r[1]).toLocaleString()+' XP'+(r[2]?' · Level '+r[2]:'')}],[QUEST_FEED_URL,'qlist','qstatus',function(r){return r[1]+' quests'}]].forEach(function(c){
+if(!c[0]){renderBoard(c[1],c[2],[],c[3]);return}
+fetch(c[0]).then(function(r){return r.json()}).then(function(j){renderBoard(c[1],c[2],(j&&j.rows)||[],c[3])}).catch(function(){renderBoard(c[1],c[2],[],c[3])});
+});
+}
+loadBoards();setInterval(loadBoards,1200000);
 </script>
 </body>
 </html>
