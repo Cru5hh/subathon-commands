@@ -52,6 +52,13 @@ h1,h2,h3{font-family:inherit;margin:0;text-wrap:balance}
 @media (prefers-color-scheme:dark){#shop{box-shadow:0 1px 2px rgba(0,0,0,.4),0 12px 32px -8px rgba(0,0,0,.6)}}
 @media (max-width:480px){#shop{padding:20px 16px 4px;border-radius:12px}}
 .shoplist .item:last-child{border-bottom:0}
+
+/* xp + quests */
+.xptbl{width:100%;max-width:520px;border-collapse:collapse;margin-top:10px;font-size:.95rem}
+.xptbl td,.xptbl th{text-align:left;padding:8px 4px;border-bottom:1px solid var(--rule)}
+.xptbl th{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.xptbl td:last-child,.xptbl th:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.soon{display:inline-block;margin-left:8px;font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px solid var(--rule);border-radius:999px;padding:1px 8px;vertical-align:middle}
 /* shop items */
 .shoplist{margin-top:18px}
 .pchip{display:inline-block;margin-left:8px;font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--red);border:1px solid var(--red);border-radius:999px;padding:1px 8px;vertical-align:middle;white-space:nowrap}
@@ -220,6 +227,55 @@ footer{margin-top:64px;color:var(--muted);font-size:.88rem}
   <div class="grand" id="grand"></div>
   <p class="status" id="pzstatus"></p>
   <div class="puzlist" id="puzlist"></div>
+</section>
+
+<!-- ============ XP ============ -->
+<section class="page-section" id="xp" data-sub="Levels and how to earn XP" data-nav="XP">
+  <h2 class="title">XP and levels</h2>
+  <p class="lead">XP builds your level. Type <code>!xp</code> in chat to see yours. The max level is 30.</p>
+
+  <div class="group">
+  <h3>Ways to earn XP</h3>
+  <table class="xptbl">
+    <tr><th>What you do</th><th>XP</th></tr>
+    <tr><td>Watch the stream (every 10 minutes)</td><td>10</td></tr>
+    <tr><td>Prime sub</td><td>100</td></tr>
+    <tr><td>Tier 1 sub</td><td>100</td></tr>
+    <tr><td>Tier 2 sub</td><td>200</td></tr>
+    <tr><td>Tier 3 sub</td><td>500</td></tr>
+    <tr><td>Gift a sub (same as the tier above)</td><td>100 to 500</td></tr>
+    <tr><td>Cheer 300 bits</td><td>100</td></tr>
+    <tr><td>Tip $3</td><td>100</td></tr>
+    <tr><td>Mystery box (some prizes)</td><td>100 to 1,000</td></tr>
+    <tr><td>Finish the puzzle</td><td>4,000 (first finisher: 10,000)</td></tr>
+  </table>
+  </div>
+
+  <div class="group">
+  <h3>XP boost</h3>
+  <p class="lead" style="margin:6px 0 0;color:var(--muted);max-width:58ch">Buy an XP boost in the shop and everything you earn gives double XP for 1 hour.</p>
+  </div>
+
+  <div class="group">
+  <h3>How much for each level</h3>
+  <p class="lead" style="margin:6px 0 0;color:var(--muted);max-width:58ch">Each level costs a bit more than the last. These are the total XP you need to reach a level.</p>
+  <table class="xptbl">
+    <tr><th>Level</th><th>Total XP needed</th></tr>
+    <tr><td>Level 1</td><td>0 XP</td></tr>
+    <tr><td>Level 2</td><td>300 XP</td></tr><tr><td>Level 5</td><td>3,000 XP</td></tr><tr><td>Level 10</td><td>13,500 XP</td></tr><tr><td>Level 15</td><td>31,500 XP</td></tr><tr><td>Level 20</td><td>57,000 XP</td></tr><tr><td>Level 25</td><td>90,000 XP</td></tr><tr><td>Level 30</td><td>130,500 XP</td></tr>
+  </table>
+  </div>
+
+  <div class="group">
+  <h3>What levels give you</h3>
+  <p class="lead" style="margin:6px 0 0;color:var(--muted);max-width:58ch">Level perks are coming soon.<span class="soon">Coming soon</span></p>
+  </div>
+</section>
+
+<!-- ============ QUESTS ============ -->
+<section class="page-section" id="quests" data-sub="Missions for bonus XP" data-nav="Quests">
+  <h2 class="title">Quests<span class="soon">Coming soon</span></h2>
+  <p class="lead">Quests are small missions you can finish during the stream for bonus XP. The list and rewards will show up here when they go live.</p>
 </section>
 
 <!-- ============ COMMANDS ============ -->
