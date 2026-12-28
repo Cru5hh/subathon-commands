@@ -462,15 +462,19 @@ document.querySelectorAll('.tab').forEach(function(b){b.addEventListener('click'
    XP feed rows: [name, xp, level]. Quests feed rows: [name, questsDone]. Refreshed about every 20 minutes. */
 var XP_FEED_URL="";
 var QUEST_FEED_URL="";
-function renderBoard(listId,statusId,rows,fmt){
+/* Example data, shown only while a feed URL is empty. */
+var XP_EXAMPLE=[["NightOwlNate",128450,29],["PixelPanda",97210,26],["GlitchGoblin",81300,24],["MossyMoth",64900,21],["TurboTaco",52150,19],["CozyCactus",41800,17],["LunaLoops",33250,15],["BigBadBeans",24600,13],["SleepySprout",15900,10],["RandomRaccoon",9400,8]];
+var QUEST_EXAMPLE=[["PixelPanda",42],["NightOwlNate",39],["MossyMoth",33],["GlitchGoblin",31],["CozyCactus",27],["TurboTaco",24],["LunaLoops",19],["SleepySprout",15],["BigBadBeans",12],["RandomRaccoon",8]];
+function renderBoard(listId,statusId,rows,fmt,ex){
 var el=document.getElementById(listId),st=document.getElementById(statusId);
 if(!rows||!rows.length){el.innerHTML='<p class="lbempty">This leaderboard goes live soon. Check back later.</p>';st.textContent='';return}
+if(ex){st.textContent='Example data. The real leaderboard replaces this when it goes live.'}
 el.innerHTML=rows.map(function(r,i){return '<div class="lbrow"><span class="rk">'+(i+1)+'</span><span class="nm">'+esc(r[0])+'</span><span class="sc">'+fmt(r)+'</span></div>'}).join('');
-st.textContent='Updates about every 20 minutes. Last checked '+new Date().toLocaleTimeString();
+if(!ex)st.textContent='Updates about every 20 minutes. Last checked '+new Date().toLocaleTimeString();
 }
 function loadBoards(){
 [[XP_FEED_URL,'xplist','xpstatus',function(r){return Number(r[1]).toLocaleString()+' XP'+(r[2]?' · Level '+r[2]:'')}],[QUEST_FEED_URL,'qlist','qstatus',function(r){return r[1]+' quests'}]].forEach(function(c){
-if(!c[0]){renderBoard(c[1],c[2],[],c[3]);return}
+if(!c[0]){renderBoard(c[1],c[2],c[1]==='xplist'?XP_EXAMPLE:QUEST_EXAMPLE,c[3],true);return}
 fetch(c[0]).then(function(r){return r.json()}).then(function(j){renderBoard(c[1],c[2],(j&&j.rows)||[],c[3])}).catch(function(){renderBoard(c[1],c[2],[],c[3])});
 });
 }
