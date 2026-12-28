@@ -273,6 +273,7 @@ footer{margin-top:64px;color:var(--muted);font-size:.88rem}
 @media (max-width:480px){.item{grid-template-columns:minmax(0,1fr) auto;align-items:start}.price{grid-column:2;text-align:right;font-size:1.6rem}.price small.cur{font-size:1.2rem}.price small.cur img{height:1.2rem;width:1.2rem;vertical-align:-.2rem}.price .stock.out,.upl{text-align:right}}
 .xptbl tr.j1 td{border-bottom:0;padding-bottom:0}
 .xptbl tr.j2 td{padding-top:2px}
+.xptbl tr.gs td{border-top:2px solid var(--muted)}
 .xptbl .sm{font-size:.82rem}
 /* locked to dark: repeat dark rules last so they win */
 .feat{background:#2b2721;border:1px solid #403a31;border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.4),0 10px 22px -10px rgba(0,0,0,.6)}
@@ -371,16 +372,17 @@ footer{margin-top:64px;color:var(--muted);font-size:.88rem}
   <table class="xptbl">
     <tr><th>What you do</th><th>XP</th></tr>
     <tr><td>Watch the stream (every 10 minutes)</td><td>10</td></tr>
-    <tr><td>Prime sub</td><td>300</td></tr>
-    <tr><td>Tier 1 sub</td><td>300</td></tr>
-    <tr><td>Tier 2 sub</td><td>600</td></tr>
-    <tr><td>Tier 3 sub</td><td>1,500</td></tr>
-    <tr><td>Gift a sub</td><td>300 to 1,500</td></tr>
-    <tr><td>Cheer 300 bits</td><td>100</td></tr>
+    <tr class="gs"><td>Cheer 300 bits</td><td>100</td></tr>
     <tr><td>Tip $3</td><td>100</td></tr>
-    <tr><td>Mystery box (some prizes)</td><td>100 to 1,000</td></tr>
-    <tr class="j1"><td>Finish the puzzle</td><td><span class="sm">First:</span> 10,000</td></tr>
-    <tr class="j2"><td></td><td><span class="sm">Anyone after:</span> 4,000</td></tr>
+    <tr class="gs"><td>Prime sub / gifted</td><td>300</td></tr>
+    <tr><td>Tier 1 sub / gifted</td><td>300</td></tr>
+    <tr><td>Tier 2 sub / gifted</td><td>600</td></tr>
+    <tr><td>Tier 3 sub / gifted</td><td>1,500</td></tr>
+    <tr class="gs"><td>Mystery box (common)</td><td>100</td></tr>
+    <tr><td>Mystery box (uncommon)</td><td>200</td></tr>
+    <tr><td>Mystery box (rare)</td><td>1,000</td></tr>
+    <tr class="gs"><td>Finish the puzzle (normal)</td><td>4,000</td></tr>
+    <tr><td>Finish the puzzle (grand prize)</td><td>10,000</td></tr>
   </table>
   </div>
 
