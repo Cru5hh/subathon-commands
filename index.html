@@ -76,6 +76,7 @@ details.pdet{margin:6px 0 0}
 .item code{margin-left:6px}
 .price{text-align:right;font-weight:700;font-size:1.25rem;white-space:nowrap}
 .price small{margin-left:4px;font-size:.8rem;color:var(--muted);font-weight:400}
+.was{font-weight:400;font-size:.95rem;color:var(--muted);margin-right:8px}
 .up{font-size:.78rem;font-weight:700;color:var(--red);display:block;margin-top:2px}
 .rs{font-size:.78rem;color:var(--muted);margin-left:6px;font-weight:400}
 .rs b{color:var(--red)}
@@ -300,9 +301,9 @@ var out=ITEMS.map(function(it){
 var r=m[it.k];var price=r?r[1]:"…",cur=r?r[2]:"",stock=r?parseInt(r[3],10):-1;
 var st="";var cd={revive:"r",boost:"b",box:"x"}[it.k];var nd=cd&&m["dr"+cd]?parseFloat(m["dr"+cd][1]):0;var rsa=cd&&m["rs"+cd]?parseFloat(m["rs"+cd][1]):0;
 if(stock>=0){st=stock===0?'<div class="stock out">Sold out'+(rsa>0?' \u00b7 back in <b data-end="'+rsa+'">--:--</b>':'')+'</div>':'<div class="stock">'+stock+' left</div>'}
-var up="";var p=parseFloat(price);
-if(it.base&&p>it.base){up='<span class="up">price up \u00b7 +'+Math.round((p-it.base)/it.base*100)+'%</span>'+(nd>0?'<span class="rs">resets in <b data-end="'+nd+'">--:--</b></span>':'')}
-return '<div class="item"><div class="ico"><img src="'+it.i+'" alt="" onerror="this.replaceWith(document.createTextNode(\''+it.n.charAt(0)+'\'))"></div><div><h2>'+it.n+' <code>'+it.c+'</code></h2><p>'+it.d+'</p><a class="morelink" href="#cmd-'+it.c.replace('!','')+'">Click for more</a>'+st+'</div><div class="price">'+esc(price)+'<small>'+esc(cur)+'</small>'+up+'</div></div>';
+var up="";var was="";var p=parseFloat(price);
+if(it.base&&p>it.base){was='<s class="was">'+it.base+'</s>';up='<span class="up">price up \u00b7 +'+Math.round((p-it.base)/it.base*100)+'%</span>'+(nd>0?'<span class="rs">resets in <b data-end="'+nd+'">--:--</b></span>':'')}
+return '<div class="item"><div class="ico"><img src="'+it.i+'" alt="" onerror="this.replaceWith(document.createTextNode(\''+it.n.charAt(0)+'\'))"></div><div><h2>'+it.n+' <code>'+it.c+'</code></h2><p>'+it.d+'</p><a class="morelink" href="#cmd-'+it.c.replace('!','')+'">Click for more</a>'+st+'</div><div class="price">'+was+esc(price)+'<small>'+esc(cur)+'</small>'+up+'</div></div>';
 });
 document.getElementById("list").innerHTML='<div class="feat"><small>Main way to spend tickets</small>'+out[0]+'</div><div class="more">More in the shop</div>'+out.slice(1).join("");
 }
