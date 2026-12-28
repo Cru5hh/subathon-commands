@@ -3,94 +3,200 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Subathon chat commands</title>
+<title>Subathon info</title>
+<meta name="description" content="Live shop prices, chat commands and stats for the subathon.">
 <style>
-:root{
-  --bg:#f4f1f8;--panel:#ffffff;--ink:#1d1a26;--muted:#625c72;--line:#ddd7e8;--accent:#6a3fa0;--chip:#efe8fa;
-  --display:'Chakra Petch',system-ui,sans-serif;--body:'Inter',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
-}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14111c;--panel:#1d1929;--ink:#efeaf7;--muted:#a49cb8;--line:#30293f;--accent:#b794f0;--chip:#2b2340;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#14111c;--panel:#1d1929;--ink:#efeaf7;--muted:#a49cb8;--line:#30293f;--accent:#b794f0;--chip:#2b2340;color-scheme:dark}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.5}
-h1,h2{font-family:var(--display);text-wrap:balance}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+:root{--panel:#ffffff;--bg:#faf8f4;--ink:#1e1c19;--muted:#7a746a;--rule:#dcd6ca;--accent:#c2410c;--red:#b3261e}
+@media (prefers-color-scheme:dark){:root{--panel:#211e19;--bg:#171512;--ink:#ece6da;--muted:#9a9384;--rule:#3a352d;--accent:#f0875a;--red:#f2877f;color-scheme:dark}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Karla',system-ui,sans-serif;font-size:17px;line-height:1.55}
+h1,h2,h3{font-family:inherit;margin:0;text-wrap:balance}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px 80px}
+
+/* top menu: built automatically from every <section class="page-section"> */
+.nav{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--rule)}
+.nav .wrap{display:flex;gap:24px;overflow-x:auto;padding-top:14px;padding-bottom:14px}
+.nav a{white-space:nowrap;text-decoration:none;color:var(--muted);font-size:.95rem}
+.nav a:hover,.nav a:focus-visible{color:var(--ink);outline:none;text-decoration:underline;text-underline-offset:5px}
+
+.hero{padding:44px 0 0}
+.hero h1{font-size:2.4rem;font-weight:700;letter-spacing:-.025em;line-height:1.1}
+.hero p{margin:8px 0 0;color:var(--muted)}
+
+.page-section{padding-top:56px;scroll-margin-top:52px}
+.page-section>h2.title{font-size:1.5rem;font-weight:700;letter-spacing:-.015em}
+.page-section>p.lead{margin:6px 0 0;color:var(--muted);max-width:58ch}
+.note{margin:20px 0 0;max-width:58ch}
+.note b:first-child{color:var(--ink)}
+.status{margin:10px 0 0;font-size:.82rem;color:var(--muted)}
+
+/* shop: lifted panel, its own area */
+#shop{margin-top:40px;padding:28px 28px 12px;background:var(--panel);border:1px solid var(--rule);border-radius:14px;box-shadow:0 1px 2px rgba(30,28,25,.06),0 12px 32px -8px rgba(30,28,25,.18)}
+#shop+.page-section{padding-top:64px}
+@media (prefers-color-scheme:dark){#shop{box-shadow:0 1px 2px rgba(0,0,0,.4),0 12px 32px -8px rgba(0,0,0,.6)}}
+@media (max-width:480px){#shop{padding:20px 16px 4px;border-radius:12px}}
+.shoplist .item:last-child{border-bottom:0}
+/* shop items */
+.shoplist{margin-top:18px;border-top:1px solid var(--rule)}
+.item{display:grid;grid-template-columns:44px 1fr auto;gap:2px 16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--rule)}
+.ico{width:44px;height:44px;display:grid;place-items:center;font-weight:700;color:var(--muted);border:1px solid var(--rule);border-radius:50%;overflow:hidden}
+.ico img{width:100%;height:100%;object-fit:contain;display:block}
+.item h2{font-size:1.05rem;font-weight:700}
+.item p{margin:1px 0 0;color:var(--muted);font-size:.93rem}
+.item code{margin-left:6px}
+.price{text-align:right;font-weight:700;font-size:1.25rem;white-space:nowrap}
+.price small{margin-left:4px;font-size:.8rem;color:var(--muted);font-weight:400}
+.up{font-size:.78rem;font-weight:700;color:var(--red);display:block;margin-top:2px}
+.rs{font-size:.78rem;color:var(--muted);margin-left:6px;font-weight:400}
+.rs b{color:var(--red)}
+.stock{font-size:.88rem;margin-top:2px;color:var(--muted)}
+.out{color:var(--red);font-weight:700}
+@media (max-width:480px){.item{grid-template-columns:36px 1fr}.ico{width:36px;height:36px}.price{grid-column:2;text-align:left}}
+
+/* commands */
+.group{margin-top:36px}
+.group h3{font-size:.8rem;font-weight:700;margin:0 0 4px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+.list{border-top:1px solid var(--rule)}
+.row{display:grid;grid-template-columns:minmax(110px,190px) 1fr;gap:4px 20px;padding:12px 0;border-bottom:1px solid var(--rule);align-items:baseline}
+.cmd{display:flex;flex-wrap:wrap;gap:4px 10px}
+code{font-family:'JetBrains Mono',ui-monospace,Consolas,monospace;font-size:.86rem;color:var(--accent);font-weight:500;white-space:nowrap}
+@media (max-width:480px){.row{grid-template-columns:1fr}}
+
+footer{margin-top:64px;color:var(--muted);font-size:.88rem}
 </style>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;600&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Karla:wght@400;700&family=JetBrains+Mono:wght@500&display=swap">
 </head>
 <body>
-<style>
-.wrap{max-width:760px;margin:0 auto;padding:32px 16px 56px}
-header h1{font-size:2rem;margin:0 0 6px;letter-spacing:.01em}
-header p{margin:0;color:var(--muted);max-width:60ch}
-.note{margin:20px 0 0;padding:12px 14px;border-left:4px solid var(--accent);background:var(--panel);border-radius:0 8px 8px 0;font-size:.95rem}
-</style>
+
+<nav class="nav" aria-label="Sections"><div class="wrap" id="nav"></div></nav>
+
 <div class="wrap">
-<header>
-  <h1>Subathon chat commands</h1>
-  <p>Type these in chat. Your tickets, gems and XP all come from watching and chatting during the stream.</p>
-  <p class="note">Buying something is real and can't be undone. The first time you try a buy command, the bot warns you. Type the same command again to confirm. Check <b>!shop</b> for current prices.</p>
+
+<header class="hero">
+  <h1>Subathon info</h1>
+  <p>Live shop prices, every chat command and the stats, all in one place.</p>
 </header>
 
-<style>
-section{margin-top:28px}
-section h2{font-size:1.15rem;margin:0 0 10px;color:var(--accent);text-transform:uppercase;letter-spacing:.08em}
-.list{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.row{display:grid;grid-template-columns:minmax(120px,200px) 1fr;gap:6px 16px;padding:12px 14px;border-top:1px solid var(--line);align-items:start}
-.row:first-child{border-top:0}
-.cmd{display:flex;flex-wrap:wrap;gap:6px}
-code{font-family:var(--mono);font-size:.9rem;background:var(--chip);color:var(--ink);padding:2px 8px;border-radius:6px;white-space:nowrap}
-.desc{color:var(--ink)}
-.desc small{display:block;color:var(--muted);margin-top:2px}
-@media (max-width:480px){.row{grid-template-columns:1fr}}
-</style>
+<!--
+  HOW TO ADD A NEW SECTION
+  1. Copy a whole <section class="page-section" ...> block below and paste it where you want it.
+  2. Change its id (used in the link, e.g. #stats) and data-nav (the name shown in the top menu).
+  3. The top menu builds itself. Nothing else to edit.
+  Sections show in the order they appear in this file.
+-->
 
-<section>
-<h2>Check your stuff</h2>
-<div class="list">
-  <div class="row"><div class="cmd"><code>!tickets</code><code>!t</code></div><div class="desc">Shows how many tickets you have. Use tickets in the shop, to spin the wheel, and on the wheel games.</div></div>
-  <div class="row"><div class="cmd"><code>!gems</code><code>!g</code></div><div class="desc">Shows your gems. Gems are only used to buy extremely powerful items, like revives (see <code>!buyrevive</code>).</div></div>
-  <div class="row"><div class="cmd"><code>!xp</code></div><div class="desc">Shows your XP.</div></div>
-  <div class="row"><div class="cmd"><code>!pieces</code></div><div class="desc">Shows your pieces.</div></div>
-  <div class="row"><div class="cmd"><code>!watchtime</code></div><div class="desc">Shows how long you've watched.</div></div>
-  <div class="row"><div class="cmd"><code>!subs</code></div><div class="desc">Shows your subs.</div></div>
-  <div class="row"><div class="cmd"><code>!bits</code></div><div class="desc">Shows your bits.</div></div>
-  <div class="row"><div class="cmd"><code>!dono</code><code>!donos</code></div><div class="desc">Shows your donations.</div></div>
-</div>
+<!-- ============ SHOP ============ -->
+<section class="page-section" id="shop" data-nav="Shop">
+  <h2 class="title">Shop</h2>
+  <p class="lead">Live prices and supply. Buy in chat with the command shown on each item. Prices go up as supply goes down.</p>
+  <p class="lead"><b>Note:</b> changes take about 1 minute to show up on this page.</p>
+  <p class="status" id="status">Loading...</p>
+  <div class="shoplist" id="list"></div>
 </section>
 
-<section>
-<h2>Shop</h2>
-<div class="list">
-  <div class="row"><div class="cmd"><code>!shop</code></div><div class="desc">Lists everything for sale with current prices and what's left in stock.</div></div>
-  <div class="row"><div class="cmd"><code>!buygamba</code></div><div class="desc">Costs 1 ticket. The result comes a few seconds later. Win and you get 2 tickets back, lose and the ticket is gone.</div></div>
-  <div class="row"><div class="cmd"><code>!buybox</code></div><div class="desc">Starts at 5 tickets and goes up as supply goes down. Opens a mystery box with a random prize.</div></div>
-  <div class="row"><div class="cmd"><code>!buyboost</code></div><div class="desc">Starts at 5 tickets and goes up as supply goes down. Doubles the XP you earn for 1 hour.</div></div>
-  <div class="row"><div class="cmd"><code>!buyrevive</code></div><div class="desc">Starts at 5 gems and goes up as supply goes down. A revive brings the subathon back if the timer hits zero (see <code>!revive</code>).</div></div>
-  <div class="row"><div class="cmd"><code>!buygiveaway</code></div><div class="desc">Starts a giveaway for chat. It costs you 50 tickets: 40 go to the winner as the prize and 10 are taken as a fee. The bot shows this first and you type <b>yes</b> within 10 seconds to confirm. Everyone else enters with <code>!join</code>.</div></div>
-  <div class="row"><div class="cmd"><code>!spin</code></div><div class="desc">Costs 5 tickets by default. Spins the subathon wheel.</div></div>
-  <div class="row"><div class="cmd"><code>!join</code></div><div class="desc">Enters the giveaway that's currently open.</div></div>
-</div>
+<!-- ============ COMMANDS ============ -->
+<section class="page-section" id="commands" data-nav="Commands">
+  <h2 class="title">Chat commands</h2>
+  <p class="lead">Type these in chat. Your tickets, gems and XP all come from watching and chatting during the stream.</p>
+  <p class="note"><b>Heads up:</b> when you use a buy command, it purchases instantly and it's final.</p>
+
+  <div class="group">
+  <h3>Check your stuff</h3>
+  <div class="list">
+    <div class="row"><div class="cmd"><code>!tickets</code><code>!t</code></div><div class="desc">Shows how many tickets you have. Use tickets in the shop, to spin the wheel, and on the wheel games.</div></div>
+    <div class="row"><div class="cmd"><code>!gems</code><code>!g</code></div><div class="desc">Shows your gems. Gems are only used to buy extremely powerful items, like revives (see <code>!buyrevive</code>).</div></div>
+    <div class="row"><div class="cmd"><code>!xp</code></div><div class="desc">Shows your XP.</div></div>
+    <div class="row"><div class="cmd"><code>!pieces</code></div><div class="desc">Shows your pieces.</div></div>
+    <div class="row"><div class="cmd"><code>!watchtime</code></div><div class="desc">Shows how long you've watched.</div></div>
+    <div class="row"><div class="cmd"><code>!subs</code></div><div class="desc">Shows your subs.</div></div>
+    <div class="row"><div class="cmd"><code>!bits</code></div><div class="desc">Shows your bits.</div></div>
+    <div class="row"><div class="cmd"><code>!dono</code><code>!donos</code></div><div class="desc">Shows your donations.</div></div>
+  </div>
+  </div>
+
+  <div class="group">
+  <h3>Shop</h3>
+  <div class="list">
+    <div class="row"><div class="cmd"><code>!shop</code></div><div class="desc">Lists everything for sale with current prices and what's left in stock.</div></div>
+    <div class="row"><div class="cmd"><code>!buygamba</code></div><div class="desc">Costs 1 ticket. The result comes a few seconds later. Win and you get 2 tickets back, lose and the ticket is gone.</div></div>
+    <div class="row"><div class="cmd"><code>!buybox</code></div><div class="desc">Starts at 5 tickets and goes up as supply goes down. Opens a mystery box with a random prize.</div></div>
+    <div class="row"><div class="cmd"><code>!buyboost</code></div><div class="desc">Starts at 5 tickets and goes up as supply goes down. Doubles the XP you earn for 1 hour.</div></div>
+    <div class="row"><div class="cmd"><code>!buyrevive</code></div><div class="desc">Starts at 5 gems and goes up as supply goes down. A revive brings the subathon back if the timer hits zero (see <code>!revive</code>).</div></div>
+    <div class="row"><div class="cmd"><code>!buygiveaway</code></div><div class="desc">Starts a giveaway for chat. It costs you 50 tickets: 40 go to the winner as the prize and 10 are taken as a fee. The bot shows this first and you type <b>yes</b> within 10 seconds to confirm. Everyone else enters with <code>!join</code>.</div></div>
+    <div class="row"><div class="cmd"><code>!spin</code></div><div class="desc">Costs 5 tickets by default. Spins the subathon wheel.</div></div>
+    <div class="row"><div class="cmd"><code>!join</code></div><div class="desc">Enters the giveaway that's currently open.</div></div>
+  </div>
+  </div>
+
+  <div class="group">
+  <h3>Wheel games and revive</h3>
+  <div class="list">
+    <div class="row"><div class="cmd"><code>!bombcost</code></div><div class="desc">Shows how many subs it takes to disarm the active Time Bomb. When a Time Bomb hits the subathon, chat has 3 minutes to disarm it with subs (gifted subs count too). Disarm it and 1 hour is added to the timer. If it explodes, 4 hours are removed and the cost to disarm resets to 1 sub.</div></div>
+    <div class="row"><div class="cmd"><code>!crack</code></div><div class="desc">Pays 1 ticket into the Time Heist. When a heist starts, chat has 3 minutes to pay the full cost together, one ticket per <code>!crack</code>. It starts at 15 tickets and goes up by 5 after every heist. Crack the vault and 4 hours are added to the timer. Fail and 1 hour is removed. Only works while a heist is active.</div></div>
+    <div class="row"><div class="cmd"><code>!dig</code></div><div class="desc">Pays 1 ticket into the Treasure Hunt. When a dig starts, chat digs for gold together, and every ticket you pay digs the hole one step deeper. Nobody knows how deep the gold is, so nobody knows how many tickets it will take. It could be a few or a lot. Whoever pays the ticket that finally hits the gold wins the whole payout, which can be bigger or smaller than what chat paid in. If the gold isn't found in time, the tunnel collapses, all the tickets are lost and time is taken off the timer. Only works while a dig is active.</div></div>
+    <div class="row"><div class="cmd"><code>!revive</code></div><div class="desc">Uses a revive to save the subathon. Here is how it works. You have to buy a revive with <code>!buyrevive</code> <b>before</b> the timer ends, because you can't buy one at the last second. When the subathon timer hits zero, a 60 second countdown starts and chat announces it, with reminders every 10 seconds. During those 60 seconds, anyone who owns a revive can type <code>!revive</code>. The first one used saves the subathon: 12 hours are added and the timer starts running again. If nobody uses a revive before the 60 seconds run out, the subathon is over. <code>!revive</code> does nothing if you don't own a revive or if the timer isn't at zero.</div></div>
+  </div>
+  </div>
+
+  <div class="group">
+  <h3>Stats</h3>
+  <div class="list">
+    <div class="row"><div class="cmd"><code>!bombstats</code></div><div class="desc">Time Bomb totals: bombs so far, disarmed and exploded.</div></div>
+    <div class="row"><div class="cmd"><code>!heiststats</code></div><div class="desc">Time Heist totals so far.</div></div>
+    <div class="row"><div class="cmd"><code>!digstats</code></div><div class="desc">Dig totals: digs so far, gold found, and tickets paid in and out.</div></div>
+    <div class="row"><div class="cmd"><code>!subathonstats</code></div><div class="desc">How much time is left on the subathon timer right now.</div></div>
+  </div>
+  </div>
 </section>
 
-<section>
-<h2>Wheel games and revive</h2>
-<div class="list">
-  <div class="row"><div class="cmd"><code>!bombcost</code></div><div class="desc">Shows how many subs it takes to disarm the active Time Bomb. When a Time Bomb hits the subathon, chat has 3 minutes to disarm it with subs (gifted subs count too). Disarm it and 1 hour is added to the timer. If it explodes, 4 hours are removed and the cost to disarm resets to 1 sub.</div></div>
-  <div class="row"><div class="cmd"><code>!crack</code></div><div class="desc">Pays 1 ticket into the Time Heist. When a heist starts, chat has 3 minutes to pay the full cost together, one ticket per <code>!crack</code>. It starts at 15 tickets and goes up by 5 after every heist. Crack the vault and 4 hours are added to the timer. Fail and 1 hour is removed. Only works while a heist is active.</div></div>
-  <div class="row"><div class="cmd"><code>!dig</code></div><div class="desc">Pays 1 ticket into the Treasure Hunt. When a dig starts, chat digs for gold together, and every ticket you pay digs the hole one step deeper. Nobody knows how deep the gold is, so nobody knows how many tickets it will take. It could be a few or a lot. Whoever pays the ticket that finally hits the gold wins the whole payout, which can be bigger or smaller than what chat paid in. If the gold isn't found in time, the tunnel collapses, all the tickets are lost and time is taken off the timer. Only works while a dig is active.</div></div>
-  <div class="row"><div class="cmd"><code>!revive</code></div><div class="desc">Uses a revive to save the subathon. Here is how it works. You have to buy a revive with <code>!buyrevive</code> <b>before</b> the timer ends, because you can't buy one at the last second. When the subathon timer hits zero, a 60 second countdown starts and chat announces it, with reminders every 10 seconds. During those 60 seconds, anyone who owns a revive can type <code>!revive</code>. The first one used saves the subathon: 12 hours are added and the timer starts running again. If nobody uses a revive before the 60 seconds run out, the subathon is over. <code>!revive</code> does nothing if you don't own a revive or if the timer isn't at zero.</div></div>
+<footer>More sections will show up here as the subathon grows.</footer>
 </div>
-</section>
 
-<section>
-<h2>Stats</h2>
-<div class="list">
-  <div class="row"><div class="cmd"><code>!bombstats</code></div><div class="desc">Time Bomb totals: bombs so far, disarmed and exploded.</div></div>
-  <div class="row"><div class="cmd"><code>!heiststats</code></div><div class="desc">Time Heist totals so far.</div></div>
-  <div class="row"><div class="cmd"><code>!digstats</code></div><div class="desc">Dig totals: digs so far, gold found, and tickets paid in and out.</div></div>
-  <div class="row"><div class="cmd"><code>!subathonstats</code></div><div class="desc">How much time is left on the subathon timer right now.</div></div>
-</div>
-</section>
-</div>
+<script>
+/* top menu: one chip per section */
+(function(){
+  var nav=document.getElementById("nav");
+  document.querySelectorAll("section.page-section[data-nav]").forEach(function(s){
+    var a=document.createElement("a");a.href="#"+s.id;a.textContent=s.getAttribute("data-nav");nav.appendChild(a);
+  });
+})();
+
+/* shop: live prices. To add or change an item, edit the ITEMS list.
+   Icons: drop a picture in the "icons" folder with the name shown in i:"..." (png, svg or webp).
+   Until the file exists, a plain letter box shows instead. */
+var URL="https://script.google.com/macros/s/AKfycbzEu_y9MNgDO_yz3nnV55hqjN_aRrH1INyyTFI8Ap3VODbEzUYhZvoPXrXN0312_zSH/exec";
+var ITEMS=[
+{k:"revive",base:5,i:"icons/revive.png",n:"Revive",c:"!buyrevive",d:"Brings the subathon back if the timer hits zero."},
+{k:"boost",base:5,i:"icons/boost.png",n:"XP boost",c:"!buyboost",d:"Doubles the XP you earn for 1 hour."},
+{k:"box",base:5,i:"icons/box.png",n:"Mystery box",c:"!buybox",d:"A random prize."},
+{k:"giveaway",base:50,i:"icons/giveaway.png",n:"Giveaway",c:"!buygiveaway",d:"Start a giveaway for chat."},
+{k:"gamba",i:"icons/gamba.png",n:"Gamba",c:"!buygamba",d:"Win and get 2 tickets back. Fixed price."},
+{k:"spin",i:"icons/spin.png",n:"Wheel spin",c:"!spin",d:"Spin the subathon wheel. Fixed price."}
+];
+function esc(s){return String(s).replace(/[&<>]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})}
+function render(rows){
+var m={};rows.forEach(function(r){m[r[0]]=r});
+document.getElementById("list").innerHTML=ITEMS.map(function(it){
+var r=m[it.k];var price=r?r[1]:"…",cur=r?r[2]:"",stock=r?parseInt(r[3],10):-1;
+var st="";var cd={revive:"r",boost:"b",box:"x"}[it.k];var nd=cd&&m["dr"+cd]?parseFloat(m["dr"+cd][1]):0;var rsa=cd&&m["rs"+cd]?parseFloat(m["rs"+cd][1]):0;
+if(stock>=0){st=stock===0?'<div class="stock out">Sold out'+(rsa>0?' \u00b7 back in <b data-end="'+rsa+'">--:--</b>':'')+'</div>':'<div class="stock">'+stock+' left</div>'}
+var up="";var p=parseFloat(price);
+if(it.base&&p>it.base){up='<span class="up">price up \u00b7 +'+Math.round((p-it.base)/it.base*100)+'%</span>'+(nd>0?'<span class="rs">resets in <b data-end="'+nd+'">--:--</b></span>':'')}
+return '<div class="item"><div class="ico"><img src="'+it.i+'" alt="" onerror="this.replaceWith(document.createTextNode(\''+it.n.charAt(0)+'\'))"></div><div><h2>'+it.n+' <code>'+it.c+'</code></h2><p>'+it.d+'</p>'+st+'</div><div class="price">'+esc(price)+'<small>'+esc(cur)+'</small>'+up+'</div></div>';
+}).join("");
+}
+function tick(){var n=Date.now()/1000;document.querySelectorAll('b[data-end]').forEach(function(b){var s=Math.round(parseFloat(b.getAttribute('data-end'))-n);if(s<0)s=0;b.textContent=Math.floor(s/60)+':'+('0'+(s%60)).slice(-2)})}
+setInterval(tick,1000);
+function load(){
+fetch(URL).then(function(r){return r.json()}).then(function(j){
+if(!j||!j.ok)throw 0;
+render(j.shop);tick();
+document.getElementById("status").textContent="Updates automatically. Last checked "+new Date().toLocaleTimeString();
+}).catch(function(){document.getElementById("status").textContent="Showing the last known prices. Live update isn't reachable right now, trying again soon."});
+}
+render([]);load();setInterval(load,30000);
+</script>
 </body>
 </html>
