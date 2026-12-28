@@ -336,7 +336,7 @@ return '<div class="item"><div class="ico"><img src="'+it.i+'" alt="" onerror="t
 });
 document.getElementById("list").innerHTML='<div class="feat"><small>Main way to spend tickets</small>'+out[0]+'</div><div class="more">More in the shop</div>'+out.slice(1).join("");setHint();watchItems();
 }
-function tick(){var n=Date.now()/1000;document.querySelectorAll('b[data-end]').forEach(function(b){var s=Math.round(parseFloat(b.getAttribute('data-end'))-n);if(s<0)s=0;b.textContent=Math.floor(s/60)+':'+('0'+(s%60)).slice(-2)})}
+function tick(){var n=Date.now()/1000;document.querySelectorAll('b[data-end]').forEach(function(b){var s=Math.round(parseFloat(b.getAttribute('data-end'))-n);if(s<0)s=0;var d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),c=s%60,z=function(x){return('0'+x).slice(-2)};b.textContent=d>0?d+'d '+h+'h':h>0?h+':'+z(m)+':'+z(c):m+':'+z(c)})}
 setInterval(tick,1000);
 function load(){
 fetch(URL).then(function(r){return r.json()}).then(function(j){
