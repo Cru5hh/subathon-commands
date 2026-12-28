@@ -307,12 +307,12 @@ document.querySelectorAll('.row .cmd code').forEach(function(c){var r=c.closest(
    Until the file exists, a plain letter box shows instead. */
 var URL="https://script.google.com/macros/s/AKfycbzEu_y9MNgDO_yz3nnV55hqjN_aRrH1INyyTFI8Ap3VODbEzUYhZvoPXrXN0312_zSH/exec";
 var ITEMS=[
-{k:"spin",i:"icons/spin.png",n:"Wheel spin",c:"!spin",d:"Spin the subathon wheel. Fixed price."},
+{k:"spin",i:"icons/spin.png",n:"Wheel spin",c:"!spin",d:"Spin the subathon wheel."},
 {k:"revive",base:5,i:"icons/revive.png",n:"Revive",c:"!buyrevive",d:"Brings the subathon back if the timer hits zero."},
 {k:"boost",base:5,i:"icons/boost.png",n:"XP boost",c:"!buyboost",d:"Doubles the XP you earn for 1 hour."},
 {k:"box",base:5,i:"icons/box.png",n:"Mystery box",c:"!buybox",d:"A random prize."},
 {k:"giveaway",base:50,i:"icons/giveaway.png",n:"Giveaway",c:"!buygiveaway",d:"Start a giveaway for chat."},
-{k:"gamba",i:"icons/gamba.png",n:"Gamba",c:"!buygamba",d:"Win and get 2 tickets back. Fixed price."}
+{k:"gamba",i:"icons/gamba.png",n:"Gamba",c:"!buygamba",d:"Win and get 2 tickets back."}
 ];
 function esc(s){return String(s).replace(/[&<>]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})}
 function curHTML(cur){var k=String(cur).toLowerCase();if(k!=="tickets"&&k!=="gems")return '<small>'+esc(cur)+'</small>';
