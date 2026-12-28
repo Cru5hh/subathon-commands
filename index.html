@@ -94,7 +94,7 @@ details.pdet{margin:6px 0 0}
 .up{font-size:.9rem;font-weight:700;color:var(--red)}
 .rs{font-size:.78rem;color:var(--muted);margin-left:6px;font-weight:400}
 .rs b{color:var(--red)}
-.stock{font-size:.88rem;margin-top:2px;color:var(--muted)}
+.stock{font-size:.88rem;margin-top:2px;color:var(--muted)}.price .stock.out{font-size:1.15rem;font-weight:600;color:var(--red);text-align:right}.price .stock.out .rs{margin-left:0;font-size:.85rem;font-weight:400}
 .out{color:var(--red);font-weight:700}
 @media (max-width:480px){.item{grid-template-columns:36px 1fr}.ico{width:36px;height:36px}.price{grid-column:2;text-align:left}}
 
@@ -329,10 +329,10 @@ var m={};rows.forEach(function(r){m[r[0]]=r});
 var out=ITEMS.map(function(it){
 var r=m[it.k];var price=r?r[1]:"…",cur=r?r[2]:"",stock=r?parseInt(r[3],10):-1;
 var st="";var cd={revive:"r",boost:"b",box:"x"}[it.k];var nd=cd&&m["dr"+cd]?parseFloat(m["dr"+cd][1]):0;var rsa=cd&&m["rs"+cd]?parseFloat(m["rs"+cd][1]):0;
-if(stock>=0){st=stock===0?'<div class="stock out">Sold out'+(rsa>0?' \u00b7 back in <b data-end="'+rsa+'">--:--</b>':'')+'</div>':'<div class="stock">'+stock+' left</div>'}
+var soldout="";if(stock>=0){if(stock===0){soldout='<div class="stock out">Sold out'+(rsa>0?'<br><span class="rs">back in <b data-end="'+rsa+'">--:--</b></span>':'')+'</div>'}else{st='<div class="stock">'+stock+' left</div>'}}
 var up="";var was="";var p=parseFloat(price);
 if(it.base&&p>it.base){was='<s class="was">'+it.base+'</s>';up='<div class="upl"><span class="up">+'+Math.round((p-it.base)/it.base*100)+'%</span>'+(nd>0?'<span class="rs">resets in <b data-end="'+nd+'">--:--</b></span>':'')+'</div>'}
-return '<div class="item"><div class="ico"><img src="'+it.i+'" alt="" onerror="this.replaceWith(document.createTextNode(\''+it.n.charAt(0)+'\'))"></div><div><h2>'+it.n+' <code>'+it.c+'</code></h2><p>'+it.d+'</p>'+'<a class="morelink" href="#cmd-'+it.c.replace('!','')+'" title="More info" aria-label="More info about '+it.n+'">i</a>'+st+'</div><div class="price">'+was+esc(price)+''+curHTML(cur)+''+up+'</div></div>';
+return '<div class="item"><div class="ico"><img src="'+it.i+'" alt="" onerror="this.replaceWith(document.createTextNode(\''+it.n.charAt(0)+'\'))"></div><div><h2>'+it.n+' <code>'+it.c+'</code></h2><p>'+it.d+'</p>'+'<a class="morelink" href="#cmd-'+it.c.replace('!','')+'" title="More info" aria-label="More info about '+it.n+'">i</a>'+st+'</div><div class="price">'+(stock===0?soldout:was+esc(price)+''+curHTML(cur)+''+up)+'</div></div>';
 });
 document.getElementById("list").innerHTML='<div class="feat"><small>Main way to spend tickets</small>'+out[0]+'</div><div class="more">More in the shop</div>'+out.slice(1).join("");setHint();watchItems();
 }
