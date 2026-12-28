@@ -17,9 +17,11 @@ h1,h2,h3{font-family:inherit;margin:0;text-wrap:balance}
 
 /* top menu: built automatically from every <section class="page-section"> */
 .nav{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--rule)}
-.nav .wrap{display:flex;gap:24px;overflow-x:auto;padding-top:14px;padding-bottom:14px}
-.nav a{white-space:nowrap;text-decoration:none;color:var(--muted);font-size:.95rem}
-.nav a:hover,.nav a:focus-visible{color:var(--ink);outline:none;text-decoration:underline;text-underline-offset:5px}
+.nav .wrap{display:flex;gap:8px;align-items:center;overflow-x:auto;padding-top:10px;padding-bottom:10px}
+.nav .jl{font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-right:4px;white-space:nowrap}
+.nav a{white-space:nowrap;text-decoration:none;color:var(--ink);font-size:.95rem;font-weight:700;padding:7px 16px;border:1px solid var(--rule);border-radius:999px;background:var(--panel)}
+.nav a:hover,.nav a:focus-visible{border-color:var(--accent);color:var(--accent);outline:none}
+.nav a.cur{background:var(--accent);border-color:var(--accent);color:#fff}
 
 .hero{padding:44px 0 0}
 .hero h1{font-size:2.4rem;font-weight:700;letter-spacing:-.025em;line-height:1.1}
@@ -32,6 +34,18 @@ h1,h2,h3{font-family:inherit;margin:0;text-wrap:balance}
 .note b:first-child{color:var(--ink)}
 .status{margin:10px 0 0;font-size:.82rem;color:var(--muted)}
 
+/* how it works */
+.steps{margin-top:26px;display:grid;gap:34px}
+.step{display:grid;grid-template-columns:44px 1fr;gap:0 18px}
+.step .n{width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.1rem}
+.step h3{margin:0;font-size:1.25rem;letter-spacing:-.01em;line-height:44px}
+.step .body{grid-column:2}
+.step p{margin:6px 0 0;color:var(--muted);max-width:60ch;line-height:1.55}
+.cur3{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:14px}
+.cur3 div{border:1px solid var(--rule);border-radius:10px;padding:14px 16px}
+.cur3 b{display:block;font-size:1.05rem;margin-bottom:4px}
+.cur3 span{color:var(--muted);font-size:.9rem;line-height:1.45}
+@media (max-width:480px){.step{grid-template-columns:36px 1fr;gap:0 12px}.step .n{width:36px;height:36px}.step h3{line-height:36px;font-size:1.15rem}}
 /* shop: lifted panel, its own area */
 #shop{margin-top:40px;padding:28px 28px 12px;background:var(--panel);border:1px solid var(--rule);border-radius:14px;box-shadow:0 1px 2px rgba(30,28,25,.06),0 12px 32px -8px rgba(30,28,25,.18)}
 #shop+.page-section{padding-top:64px}
@@ -39,7 +53,21 @@ h1,h2,h3{font-family:inherit;margin:0;text-wrap:balance}
 @media (max-width:480px){#shop{padding:20px 16px 4px;border-radius:12px}}
 .shoplist .item:last-child{border-bottom:0}
 /* shop items */
-.shoplist{margin-top:18px;border-top:1px solid var(--rule)}
+.shoplist{margin-top:18px}
+.pchip{display:inline-block;margin-left:8px;font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--red);border:1px solid var(--red);border-radius:999px;padding:1px 8px;vertical-align:middle;white-space:nowrap}
+details.pdet{margin:6px 0 0}
+.pdet summary{list-style:none;cursor:pointer;display:inline-block;margin:0}
+.pdet summary::-webkit-details-marker{display:none}
+.pdet summary::after{content:" \25BE";font-size:.7rem}
+.pdet[open] summary::after{content:" \25B4"}
+.pdet .pnote{margin:6px 0 0;font-size:.85rem;color:var(--muted);max-width:52ch}
+.morelink{display:inline-block;margin-top:6px;font-size:.78rem;font-weight:700;color:var(--accent);text-decoration:none;border:1px solid var(--accent);border-radius:999px;padding:3px 11px}
+.morelink:hover,.morelink:focus-visible{background:var(--accent);color:#fff;outline:none}
+.row:target{outline:2px solid var(--accent);outline-offset:4px;border-radius:6px;scroll-margin-top:70px}
+.feat{border:2px solid var(--accent);border-radius:12px;padding:6px 18px 0;background:rgba(0,0,0,.02)}
+.feat small{display:block;padding-top:10px;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.feat .item{border-bottom:0}
+.more{margin-top:26px;padding-bottom:6px;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--rule)}
 .item{display:grid;grid-template-columns:44px 1fr auto;gap:2px 16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--rule)}
 .ico{width:44px;height:44px;display:grid;place-items:center;font-weight:700;color:var(--muted);border:1px solid var(--rule);border-radius:50%;overflow:hidden}
 .ico img{width:100%;height:100%;object-fit:contain;display:block}
@@ -54,6 +82,38 @@ h1,h2,h3{font-family:inherit;margin:0;text-wrap:balance}
 .stock{font-size:.88rem;margin-top:2px;color:var(--muted)}
 .out{color:var(--red);font-weight:700}
 @media (max-width:480px){.item{grid-template-columns:36px 1fr}.ico{width:36px;height:36px}.price{grid-column:2;text-align:left}}
+
+/* landing: big jump buttons, built from the sections */
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:28px}
+.big a{display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:92px;padding:16px 18px;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--rule);border-radius:14px;box-shadow:0 1px 2px rgba(30,28,25,.06)}
+.big a b{font-size:1.25rem;letter-spacing:-.01em}
+.big a span{font-size:.85rem;color:var(--muted)}
+.big a:hover,.big a:focus-visible{border-color:var(--accent);outline:none;transform:translateY(-1px)}
+.big a:hover b{color:var(--accent)}
+.totop{display:inline-block;margin-top:18px;font-size:.88rem;color:var(--muted);text-decoration:none}
+.totop:hover{color:var(--accent)}
+/* puzzle */
+.puzlist{margin-top:18px;border-top:1px solid var(--rule)}
+.pz{display:grid;grid-template-columns:1fr auto;gap:2px 16px;align-items:center;padding:13px 0;border-bottom:1px solid var(--rule)}
+.pz h3{font-size:1.02rem;font-weight:700;margin:0}
+.pz p{margin:0;font-size:.85rem;color:var(--muted)}
+.slots{display:flex;gap:8px;align-items:center}
+.slot{position:relative;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:.9rem;border:1.5px dashed var(--rule);color:var(--rule);overflow:hidden}
+.slot.on{border:1.5px solid var(--accent);color:var(--accent);background:var(--panel)}
+.slot img{width:100%;height:100%;object-fit:contain;display:block}
+.grand{margin:18px 0 0;padding:0;border:0;background:none}
+.grand p{margin:0;font-size:.95rem;color:var(--muted)}
+.grand b{color:inherit}
+.silvergrp{margin:12px -14px;padding:4px 14px 2px;border:2px solid #9aa3ad;border-radius:12px;background:rgba(154,163,173,.1)}
+.silvergrp .pz:last-child{border-bottom:0}
+.sgl{padding-top:8px;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#6b7580}
+@media (prefers-color-scheme:dark){.silvergrp{border-color:#b4bcc5}.sgl{color:#c3cad2}}
+@media (max-width:480px){.silvergrp{margin:12px -8px;padding:4px 8px 2px}}
+.pz.done{margin:8px -14px;padding:14px;border:2px solid #c9a227;border-radius:12px;background:rgba(201,162,39,.08)}
+.pz.done+.pz{border-top:0}
+.tag{display:inline-block;margin-left:8px;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8a6d0b;vertical-align:middle}
+@media (prefers-color-scheme:dark){.tag{color:#e5c04a}.pz.done{border-color:#d9b23a}}
+@media (max-width:480px){.pz{grid-template-columns:1fr}.pz.done{margin:8px -8px;padding:12px 8px}}
 
 /* commands */
 .group{margin-top:36px}
@@ -70,13 +130,14 @@ footer{margin-top:64px;color:var(--muted);font-size:.88rem}
 </head>
 <body>
 
-<nav class="nav" aria-label="Sections"><div class="wrap" id="nav"></div></nav>
+<nav class="nav" aria-label="Sections"><div class="wrap" id="nav"><span class="jl">Jump to</span></div></nav>
 
 <div class="wrap">
 
-<header class="hero">
+<header class="hero" id="top">
   <h1>Subathon info</h1>
   <p>Live shop prices, every chat command and the stats, all in one place.</p>
+  <div class="big" id="big"></div>
 </header>
 
 <!--
@@ -87,17 +148,61 @@ footer{margin-top:64px;color:var(--muted);font-size:.88rem}
   Sections show in the order they appear in this file.
 -->
 
+<!-- ============ HOW IT WORKS ============ -->
+<section class="page-section" id="how" data-sub="Earn, spend, and the timer" data-nav="How it works">
+  <h2 class="title">How it works</h2>
+  <p class="lead">Support the stream, earn rewards, spend them in the shop. Details are in the Shop and Commands sections below.</p>
+  <div class="steps">
+
+    <div class="step">
+      <div class="n">1</div><h3>Earn rewards</h3>
+      <div class="body">
+        <div class="cur3">
+          <div><b>Tickets</b><span>Spend them in the shop.</span></div>
+          <div><b>Gems</b><span>Rarer. Used for revives.</span></div>
+          <div><b>XP</b><span>Builds your level.</span></div>
+        </div>
+        <p>You earn them by watching, subscribing, gifting subs, cheering bits and tipping. Bigger support earns more. Chat commands are listed in the Commands section below.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="n">2</div><h3>Spend them in the shop</h3>
+      <div class="body">
+        <p>The main way to spend tickets is to spin the wheel. You can also buy items like revives, XP boosts and mystery boxes. More info is in the Shop section below.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="n">3</div><h3>Watch the timer</h3>
+      <div class="body">
+        <p>The subathon runs on a countdown. Subs add time. If it hits zero, a revive can bring it back.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
 <!-- ============ SHOP ============ -->
-<section class="page-section" id="shop" data-nav="Shop">
+<section class="page-section" id="shop" data-sub="Live prices and stock" data-nav="Shop">
   <h2 class="title">Shop</h2>
-  <p class="lead">Live prices and supply. Buy in chat with the command shown on each item. Prices go up as supply goes down.</p>
+  <p class="lead">Live prices and supply. Buy in chat with the command shown on each item.</p>
   <p class="lead"><b>Note:</b> changes take about 1 minute to show up on this page.</p>
   <p class="status" id="status">Loading...</p>
   <div class="shoplist" id="list"></div>
 </section>
 
+<!-- ============ PUZZLE ============ -->
+<section class="page-section" id="puzzle" data-sub="Who has which pieces" data-nav="Puzzle">
+  <h2 class="title">Puzzle</h2>
+  <p class="lead">Collect all 3 pieces to complete the set. Closest to done is at the top. Viewers with pieces are listed by their chat name.</p>
+  <div class="grand" id="grand"></div>
+  <p class="status" id="pzstatus"></p>
+  <div class="puzlist" id="puzlist"></div>
+</section>
+
 <!-- ============ COMMANDS ============ -->
-<section class="page-section" id="commands" data-nav="Commands">
+<section class="page-section" id="commands" data-sub="Every chat command" data-nav="Commands">
   <h2 class="title">Chat commands</h2>
   <p class="lead">Type these in chat. Your tickets, gems and XP all come from watching and chatting during the stream.</p>
   <p class="note"><b>Heads up:</b> when you use a buy command, it purchases instantly and it's final.</p>
@@ -120,12 +225,12 @@ footer{margin-top:64px;color:var(--muted);font-size:.88rem}
   <h3>Shop</h3>
   <div class="list">
     <div class="row"><div class="cmd"><code>!shop</code></div><div class="desc">Lists everything for sale with current prices and what's left in stock.</div></div>
+    <div class="row"><div class="cmd"><code>!spin</code></div><div class="desc">Costs 5 tickets by default. Spins the subathon wheel. This is the main way to spend tickets.</div></div>
     <div class="row"><div class="cmd"><code>!buygamba</code></div><div class="desc">Costs 1 ticket. The result comes a few seconds later. Win and you get 2 tickets back, lose and the ticket is gone.</div></div>
-    <div class="row"><div class="cmd"><code>!buybox</code></div><div class="desc">Starts at 5 tickets and goes up as supply goes down. Opens a mystery box with a random prize.</div></div>
-    <div class="row"><div class="cmd"><code>!buyboost</code></div><div class="desc">Starts at 5 tickets and goes up as supply goes down. Doubles the XP you earn for 1 hour.</div></div>
-    <div class="row"><div class="cmd"><code>!buyrevive</code></div><div class="desc">Starts at 5 gems and goes up as supply goes down. A revive brings the subathon back if the timer hits zero (see <code>!revive</code>).</div></div>
+    <div class="row"><div class="cmd"><code>!buybox</code></div><div class="desc">Starts at 5 tickets. Opens a mystery box with a random prize. <details class="pdet"><summary class="pchip">Price increases</summary><div class="pnote">The price goes up when a lot of people are buying this item, then comes back down after things calm down.</div></details></div></div>
+    <div class="row"><div class="cmd"><code>!buyboost</code></div><div class="desc">Starts at 5 tickets. Doubles the XP you earn for 1 hour. <details class="pdet"><summary class="pchip">Price increases</summary><div class="pnote">The price goes up when a lot of people are buying this item, then comes back down after things calm down.</div></details></div></div>
+    <div class="row"><div class="cmd"><code>!buyrevive</code></div><div class="desc">Starts at 5 gems. A revive brings the subathon back if the timer hits zero (see <code>!revive</code>). <details class="pdet"><summary class="pchip">Price increases</summary><div class="pnote">The price goes up when a lot of people are buying this item, then comes back down after things calm down.</div></details></div></div>
     <div class="row"><div class="cmd"><code>!buygiveaway</code></div><div class="desc">Starts a giveaway for chat. It costs you 50 tickets: 40 go to the winner as the prize and 10 are taken as a fee. The bot shows this first and you type <b>yes</b> within 10 seconds to confirm. Everyone else enters with <code>!join</code>.</div></div>
-    <div class="row"><div class="cmd"><code>!spin</code></div><div class="desc">Costs 5 tickets by default. Spins the subathon wheel.</div></div>
     <div class="row"><div class="cmd"><code>!join</code></div><div class="desc">Enters the giveaway that's currently open.</div></div>
   </div>
   </div>
@@ -155,12 +260,25 @@ footer{margin-top:64px;color:var(--muted);font-size:.88rem}
 </div>
 
 <script>
+/* give every command row an id so shop items can link straight to it */
+document.querySelectorAll('.row .cmd code').forEach(function(c){var r=c.closest('.row');if(r&&!r.id){r.id='cmd-'+c.textContent.replace('!','').trim()}});
 /* top menu: one chip per section */
 (function(){
   var nav=document.getElementById("nav");
   document.querySelectorAll("section.page-section[data-nav]").forEach(function(s){
     var a=document.createElement("a");a.href="#"+s.id;a.textContent=s.getAttribute("data-nav");nav.appendChild(a);
   });
+  var big=document.getElementById("big");
+  document.querySelectorAll("section.page-section[data-nav]").forEach(function(s){
+    var b=document.createElement("a");b.href="#"+s.id;
+    b.innerHTML="<b>"+s.getAttribute("data-nav")+"</b><span>"+(s.getAttribute("data-sub")||"")+"</span>";big.appendChild(b);
+    var t=document.createElement("a");t.className="totop";t.href="#top";t.textContent="\u2191 Back to top";s.appendChild(t);
+  });
+  if("IntersectionObserver" in window){
+    var links=nav.querySelectorAll("a");
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(l){l.classList.toggle("cur",l.getAttribute("href")==="#"+e.target.id)})}})},{rootMargin:"-30% 0px -60% 0px"});
+    document.querySelectorAll("section.page-section[data-nav]").forEach(function(s){io.observe(s)});
+  }
 })();
 
 /* shop: live prices. To add or change an item, edit the ITEMS list.
@@ -168,24 +286,25 @@ footer{margin-top:64px;color:var(--muted);font-size:.88rem}
    Until the file exists, a plain letter box shows instead. */
 var URL="https://script.google.com/macros/s/AKfycbzEu_y9MNgDO_yz3nnV55hqjN_aRrH1INyyTFI8Ap3VODbEzUYhZvoPXrXN0312_zSH/exec";
 var ITEMS=[
+{k:"spin",i:"icons/spin.png",n:"Wheel spin",c:"!spin",d:"Spin the subathon wheel. Fixed price."},
 {k:"revive",base:5,i:"icons/revive.png",n:"Revive",c:"!buyrevive",d:"Brings the subathon back if the timer hits zero."},
 {k:"boost",base:5,i:"icons/boost.png",n:"XP boost",c:"!buyboost",d:"Doubles the XP you earn for 1 hour."},
 {k:"box",base:5,i:"icons/box.png",n:"Mystery box",c:"!buybox",d:"A random prize."},
 {k:"giveaway",base:50,i:"icons/giveaway.png",n:"Giveaway",c:"!buygiveaway",d:"Start a giveaway for chat."},
-{k:"gamba",i:"icons/gamba.png",n:"Gamba",c:"!buygamba",d:"Win and get 2 tickets back. Fixed price."},
-{k:"spin",i:"icons/spin.png",n:"Wheel spin",c:"!spin",d:"Spin the subathon wheel. Fixed price."}
+{k:"gamba",i:"icons/gamba.png",n:"Gamba",c:"!buygamba",d:"Win and get 2 tickets back. Fixed price."}
 ];
 function esc(s){return String(s).replace(/[&<>]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})}
 function render(rows){
 var m={};rows.forEach(function(r){m[r[0]]=r});
-document.getElementById("list").innerHTML=ITEMS.map(function(it){
+var out=ITEMS.map(function(it){
 var r=m[it.k];var price=r?r[1]:"…",cur=r?r[2]:"",stock=r?parseInt(r[3],10):-1;
 var st="";var cd={revive:"r",boost:"b",box:"x"}[it.k];var nd=cd&&m["dr"+cd]?parseFloat(m["dr"+cd][1]):0;var rsa=cd&&m["rs"+cd]?parseFloat(m["rs"+cd][1]):0;
 if(stock>=0){st=stock===0?'<div class="stock out">Sold out'+(rsa>0?' \u00b7 back in <b data-end="'+rsa+'">--:--</b>':'')+'</div>':'<div class="stock">'+stock+' left</div>'}
 var up="";var p=parseFloat(price);
 if(it.base&&p>it.base){up='<span class="up">price up \u00b7 +'+Math.round((p-it.base)/it.base*100)+'%</span>'+(nd>0?'<span class="rs">resets in <b data-end="'+nd+'">--:--</b></span>':'')}
-return '<div class="item"><div class="ico"><img src="'+it.i+'" alt="" onerror="this.replaceWith(document.createTextNode(\''+it.n.charAt(0)+'\'))"></div><div><h2>'+it.n+' <code>'+it.c+'</code></h2><p>'+it.d+'</p>'+st+'</div><div class="price">'+esc(price)+'<small>'+esc(cur)+'</small>'+up+'</div></div>';
-}).join("");
+return '<div class="item"><div class="ico"><img src="'+it.i+'" alt="" onerror="this.replaceWith(document.createTextNode(\''+it.n.charAt(0)+'\'))"></div><div><h2>'+it.n+' <code>'+it.c+'</code></h2><p>'+it.d+'</p><a class="morelink" href="#cmd-'+it.c.replace('!','')+'">Click for more</a>'+st+'</div><div class="price">'+esc(price)+'<small>'+esc(cur)+'</small>'+up+'</div></div>';
+});
+document.getElementById("list").innerHTML='<div class="feat"><small>Main way to spend tickets</small>'+out[0]+'</div><div class="more">More in the shop</div>'+out.slice(1).join("");
 }
 function tick(){var n=Date.now()/1000;document.querySelectorAll('b[data-end]').forEach(function(b){var s=Math.round(parseFloat(b.getAttribute('data-end'))-n);if(s<0)s=0;b.textContent=Math.floor(s/60)+':'+('0'+(s%60)).slice(-2)})}
 setInterval(tick,1000);
@@ -193,10 +312,33 @@ function load(){
 fetch(URL).then(function(r){return r.json()}).then(function(j){
 if(!j||!j.ok)throw 0;
 render(j.shop);tick();
+renderPuzzle(j.puzzle||[]);
 document.getElementById("status").textContent="Updates automatically. Last checked "+new Date().toLocaleTimeString();
 }).catch(function(){document.getElementById("status").textContent="Showing the last known prices. Live update isn't reachable right now, trying again soon."});
 }
-render([]);load();setInterval(load,30000);
+
+/* puzzle: only viewers with at least one piece are sent by the feed.
+   Feed row: [name, piece1, piece2, piece3, finishOrder]. finishOrder 1 = the first viewer to finish (grand prize).
+   Piece pictures: icons/piece1.png, piece2.png, piece3.png (number circle until they exist). */
+var PIECES=["Piece 1","Piece 2","Piece 3"];
+function renderPuzzle(feed){
+var el=document.getElementById("puzlist");
+var rows=feed.map(function(r){var c=[Number(r[1])||0,Number(r[2])||0,Number(r[3])||0];var have=c.filter(function(n){return n>0}).length;var fo=Number(r[4])||0;return {n:String(r[0]),c:c,h:have,o:have===3?(fo||9999):0}}).filter(function(r){return r.h>0});
+var gw=document.getElementById('grand');
+var win=null;rows.forEach(function(r){if(r.h===3&&r.o>0&&r.o<9999&&(!win||r.o<win.o))win=r});
+if(win){gw.className='grand claimed';gw.innerHTML='<p><b>Grand prize claimed</b> by '+esc(win.n)+', the first to collect all 3 pieces.</p>'}else{gw.className='grand open';gw.innerHTML='<p><b>Grand prize still up for grabs.</b> The first viewer to collect all 3 pieces wins it.</p>'}
+if(!rows.length){el.innerHTML='<p class="lead" style="padding:16px 0">Nobody has a piece yet.</p>';return}
+function row(r,gold){
+var s=r.c.map(function(n,i){return '<div class="slot'+(n>0?' on':'')+'" title="'+PIECES[i]+'"><img src="icons/piece'+(i+1)+'.png" alt="" onerror="this.replaceWith(document.createTextNode(\''+(i+1)+'\'))"></div>'}).join("");
+return '<div class="pz'+(gold?' done':'')+'"><div><h3>'+esc(r.n)+(gold?'<span class="tag">Grand prize</span>':'')+'</h3><p>'+r.h+' of 3 pieces</p></div><div class="slots">'+s+'</div></div>';
+}
+var full=rows.filter(function(r){return r.h===3}).sort(function(a,b){return a.o-b.o});
+var rest=rows.filter(function(r){return r.h<3}).sort(function(a,b){return b.h-a.h||a.n.localeCompare(b.n)});
+var goldRow=win?[win]:[];
+var silver=full.filter(function(r){return r!==win});
+el.innerHTML=goldRow.map(function(r){return row(r,true)}).join("")+(silver.length?'<div class="silvergrp"><div class="sgl">Completed the set</div>'+silver.map(function(r){return row(r,false)}).join("")+'</div>':'')+rest.map(function(r){return row(r,false)}).join("");
+}
+render([]);renderPuzzle([]);load();setInterval(load,30000);
 </script>
 </body>
 </html>
