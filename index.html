@@ -346,21 +346,21 @@ footer{margin-top:64px;color:var(--muted);font-size:.88rem}
 </section>
 
 <!-- ============ LEADERBOARDS ============ -->
-<section class="page-section" id="leaderboard" data-sub="Puzzle, XP and Quests" data-nav="Leaderboards">
+<section class="page-section" id="leaderboard" data-sub="Creature Collection, XP and Quests" data-nav="Leaderboards">
   <h2 class="title">Leaderboards</h2>
   <div class="tabs" role="tablist">
-    <button class="tab on" role="tab" data-tab="puzzle" aria-selected="true">Puzzle</button>
+    <button class="tab on" role="tab" data-tab="puzzle" aria-selected="true">Creature Collection</button>
     <button class="tab" role="tab" data-tab="xp" aria-selected="false">XP</button>
     <button class="tab" role="tab" data-tab="quests" aria-selected="false">Quests</button>
   </div>
 
   <div class="tabpanel" id="tab-puzzle">
     <div class="grand" id="grand" hidden></div>
-    <div class="lbhead"><span>Name</span><span>Pieces</span></div>
+    <div class="lbhead"><span>Name</span><span>Creatures</span></div>
     <p class="status" id="pzstatus"></p>
     <div class="board"><div class="puzlist" id="puzlist"></div></div>
-    <details class="how"><summary>How the puzzle works</summary>
-      <div class="group"><p class="lead" style="margin:6px 0 0;color:var(--muted);max-width:58ch">The puzzle has 3 pieces to collect. Pieces drop randomly from wheel spins and mystery boxes. The first viewer to complete their set wins the grand prize: 10,000 XP and 150 tickets. Everyone who completes their set after that gets 4,000 XP and 20 tickets.</p></div>
+    <details class="how"><summary>How the Creature Collection works</summary>
+      <div class="group"><p class="lead" style="margin:6px 0 0;color:var(--muted);max-width:58ch">There are 3 Lil Creatures to collect: Tanuki, Maurice and Beholder. They show up randomly from wheel spins and mystery boxes. When a wheel spin drops one, type <code>!catch</code> for a chance to catch it. The first viewer to complete their set wins the grand prize: 10,000 XP and 150 tickets. Everyone who completes their set after that gets 4,000 XP and 20 tickets.</p></div>
     </details>
   </div>
 
@@ -381,8 +381,8 @@ footer{margin-top:64px;color:var(--muted);font-size:.88rem}
     <tr class="gs"><td>Mystery box (common)</td><td>100</td></tr>
     <tr><td>Mystery box (uncommon)</td><td>200</td></tr>
     <tr><td>Mystery box (rare)</td><td>1,000</td></tr>
-    <tr class="gs"><td>Finish the puzzle (normal)</td><td>4,000</td></tr>
-    <tr><td>Finish the puzzle (grand prize)</td><td>10,000</td></tr>
+    <tr class="gs"><td>Collect all 3 Lil Creatures (normal)</td><td>4,000</td></tr>
+    <tr><td>Collect all 3 Lil Creatures (grand prize)</td><td>10,000</td></tr>
   </table>
   </div>
 
@@ -423,7 +423,7 @@ footer{margin-top:64px;color:var(--muted);font-size:.88rem}
     <div class="row"><div class="cmd"><code>!tickets</code><code>!t</code></div><div class="desc">Shows your tickets.</div></div>
     <div class="row"><div class="cmd"><code>!gems</code><code>!g</code></div><div class="desc">Shows your gems.</div></div>
     <div class="row"><div class="cmd"><code>!xp</code></div><div class="desc">Shows your XP.</div></div>
-    <div class="row"><div class="cmd"><code>!pieces</code></div><div class="desc">Shows your pieces.</div></div>
+    <div class="row"><div class="cmd"><code>!creatures</code></div><div class="desc">Shows your Lil Creatures.</div></div>
     <div class="row"><div class="cmd"><code>!watchtime</code></div><div class="desc">Shows how long you've watched.</div></div>
     <div class="row"><div class="cmd"><code>!subs</code></div><div class="desc">Shows your subs.</div></div>
     <div class="row"><div class="cmd"><code>!bits</code></div><div class="desc">Shows your bits.</div></div>
@@ -449,8 +449,9 @@ footer{margin-top:64px;color:var(--muted);font-size:.88rem}
   <h3>Wheel games and revive</h3>
   <div class="list">
     <div class="row"><div class="cmd"><code>!bombcost</code></div><div class="desc">Shows how many subs it takes to disarm the Time Bomb. Chat has 3 minutes. Disarmed: +1 hour. Explodes: -4 hours.</div></div>
-    <div class="row"><div class="cmd"><code>!crack</code></div><div class="desc">Pays into the Time Heist. Chat has 3 minutes to pay the full cost together. Success: +4 hours. Fail: -1 hour.</div></div>
-    <div class="row"><div class="cmd"><code>!dig</code></div><div class="desc">Pays 1 ticket into the Treasure Hunt. Every ticket digs one step deeper. Whoever hits the gold wins the whole payout. If time runs out, the tunnel collapses and time comes off the timer.</div></div>
+    <div class="row"><div class="cmd"><code>!catch</code></div><div class="desc">Enters you to catch a Lil Creature when one is up for grabs.</div></div>
+    <div class="row"><div class="cmd"><code>!h</code></div><div class="desc">Pays 1 ticket into the Time Heist. Chat has 3 minutes to pay the full cost together. Success: +4 hours. Fail: -1 hour.</div></div>
+    <div class="row"><div class="cmd"><code>!d</code></div><div class="desc">Pays 1 ticket into the Treasure Hunt. Chat has 3 minutes to find the buried tickets, and nobody knows how many it takes. Whoever hits the gold wins them all. If time runs out, the tickets paid in are lost.</div></div>
     <div class="row"><div class="cmd"><code>!revive</code></div><div class="desc">Uses a revive to save the subathon. Buy one with <code>!buyrevive</code> <b>before</b> the timer ends. At zero, you get 60 seconds. The first <code>!revive</code> wins: +12 hours.</div></div>
   </div>
   </div>
@@ -460,7 +461,7 @@ footer{margin-top:64px;color:var(--muted);font-size:.88rem}
   <div class="list">
     <div class="row"><div class="cmd"><code>!bombstats</code></div><div class="desc">Time Bomb totals: bombs so far, disarmed and exploded.</div></div>
     <div class="row"><div class="cmd"><code>!heiststats</code></div><div class="desc">Time Heist totals so far.</div></div>
-    <div class="row"><div class="cmd"><code>!digstats</code></div><div class="desc">Dig totals: digs so far, gold found, and tickets paid in and out.</div></div>
+    <div class="row"><div class="cmd"><code>!digstats</code></div><div class="desc">Treasure Hunt totals: hunts so far, gold found, and tickets paid in and out.</div></div>
     <div class="row"><div class="cmd"><code>!subathonstats</code></div><div class="desc">How much time is left on the subathon timer right now.</div></div>
   </div>
   </div>
@@ -552,7 +553,7 @@ document.getElementById("status").textContent="Last updated "+new Date().toLocal
 /* puzzle: only viewers with at least one piece are sent by the feed.
    Feed row: [name, piece1, piece2, piece3, finishOrder]. finishOrder 1 = the first viewer to finish (grand prize).
    Piece pictures: icons/piece1.png, piece2.png, piece3.png (number circle until they exist). */
-var PIECES=["Piece 1","Piece 2","Piece 3"];
+var PIECES=["Tanuki","Maurice","Beholder"];
 var DEMO_PUZZLE=true;
 var DEMO_ROWS=[["CoolSurvivor", 2, 1, 1, 1], ["MoriMaster", 1, 2, 1, 2], ["Hatch_Hunter", 3, 1, 1, 3], ["GenRusher99", 2, 2, 0, 0], ["TotemTina", 1, 1, 1, 4], ["LockerLarry", 1, 1, 0, 0], ["PalletPete", 2, 0, 0, 0], ["BloodpointBen", 1, 0, 1, 0], ["FlashlightFay", 0, 2, 0, 0], ["SaveTheDay", 1, 0, 0, 0], ["UnhookedUri", 0, 0, 1, 0], ["WraithWatcher", 0, 1, 0, 0]];
 function renderPuzzle(feed){
@@ -560,8 +561,8 @@ var el=document.getElementById("puzlist");
 var rows=feed.map(function(r){var c=[Number(r[1])||0,Number(r[2])||0,Number(r[3])||0];var have=c.filter(function(n){return n>0}).length;var fo=Number(r[4])||0;return {n:String(r[0]),c:c,h:have,o:have===3?(fo||9999):0}}).filter(function(r){return r.h>0});
 var gw=document.getElementById('grand');
 var win=null;rows.forEach(function(r){if(r.h===3&&r.o>0&&r.o<9999&&(!win||r.o<win.o))win=r});
-if(win){gw.className='grand claimed';gw.innerHTML='<p><b>Grand prize claimed</b> by '+esc(win.n)+', the first to collect all 3 pieces.</p>'}else{gw.className='grand open';gw.innerHTML='<p><b>Grand prize still up for grabs.</b> The first viewer to collect all 3 pieces wins it.</p>'}
-if(!rows.length){el.innerHTML='<p class="lead" style="padding:16px 0">Nobody has a piece yet.</p>';return}
+if(win){gw.className='grand claimed';gw.innerHTML='<p><b>Grand prize claimed</b> by '+esc(win.n)+', the first to collect all 3 Lil Creatures.</p>'}else{gw.className='grand open';gw.innerHTML='<p><b>Grand prize still up for grabs.</b> The first viewer to collect all 3 Lil Creatures wins it.</p>'}
+if(!rows.length){el.innerHTML='<p class="lead" style="padding:16px 0">Nobody has a Lil Creature yet.</p>';return}
 function row(r,gold){
 var s=r.c.map(function(n,i){return '<div class="slot'+(n>0?' on':'')+'" title="'+PIECES[i]+'"></div>'}).join("");
 return '<div class="pz'+(gold?' done':'')+'"><div><h3>'+esc(r.n)+(gold?'<span class="tag">Grand prize</span>':'')+'</h3></div><div class="slots">'+s+'</div></div>';
