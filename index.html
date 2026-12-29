@@ -526,12 +526,13 @@ document.addEventListener('mouseover',function(ev){var t=ev.target.closest?ev.ta
 var io=null,vis={};
 if(window.matchMedia&&matchMedia('(hover:none)').matches&&window.IntersectionObserver){io=new IntersectionObserver(function(es){es.forEach(function(e){vis[e.target.getAttribute('data-i')]=e.isIntersecting});hintOn=false;hovI=-1;clearTimeout(hintT);setHint();hintT=setTimeout(function(){var k=Object.keys(vis).filter(function(x){return vis[x]}).map(Number).sort(function(a,b){return a-b})[0];if(k!==undefined&&hintOK()){hovI=k;hintOn=true;setHint()}},3000)},{threshold:.95})}
 /* first-visit tip: highlights the first shop item the first TIP_TIMES times someone opens the Shop tab.
-   Goes away when they touch any item, or after TIP_SECS. Add ?tip to the address to always see it. */
+   Starts once the prices have loaded. Goes away when they click any item or hover the first one, or after TIP_SECS. Add ?tip to the address to always see it. */
 var TIP_TIMES=2,TIP_SECS=8,tipT=null,tipForce=/[?&]tip(=|&|$)/.test(location.search);
 function tipOff(){clearTimeout(tipT);document.getElementById('list').classList.remove('tip1')}
-function tipShow(){var n=0;try{n=parseInt(localStorage.getItem('shopTip'),10)||0}catch(e){return}if(n>=TIP_TIMES&&!tipForce)return;try{localStorage.setItem('shopTip',String(n+1))}catch(e){}document.getElementById('list').classList.add('tip1');clearTimeout(tipT);tipT=setTimeout(tipOff,TIP_SECS*1000)}
+function tipShow(){var n=0;try{n=parseInt(localStorage.getItem('shopTip'),10)||0}catch(e){return}if(n>=TIP_TIMES&&!tipForce)return;try{localStorage.setItem('shopTip',String(n+1))}catch(e){}tipWait()}
+function tipWait(){clearTimeout(tipT);var L=document.getElementById('list');if(!L.querySelector('.item')||/^Loading/.test(document.getElementById('status').textContent)){tipT=setTimeout(tipWait,200);return}L.classList.add('tip1');tipT=setTimeout(tipOff,TIP_SECS*1000)}
 (function(){var sec=document.getElementById('shop'),was=false;function chk(){var on=sec.classList.contains('on');if(on&&!was)tipShow();if(!on)tipOff();was=on}new MutationObserver(chk).observe(sec,{attributes:true,attributeFilter:['class']});chk();
-['click','mouseover'].forEach(function(t){document.addEventListener(t,function(ev){if(ev.target.closest&&ev.target.closest('#list .item'))tipOff()})})})();
+document.addEventListener('click',function(ev){if(ev.target.closest&&ev.target.closest('#list .item'))tipOff()});document.addEventListener('mousemove',function(ev){if((ev.movementX||ev.movementY)&&ev.target.closest&&ev.target.closest('#list .feat'))tipOff()})})();
 function watchItems(){if(!io)return;vis={};document.querySelectorAll('#list .item').forEach(function(e,i){e.setAttribute('data-i',i);io.observe(e)})}
 /* EXAMPLE DATA SWITCH.
    EXAMPLE_ON = false: everyone sees the real numbers from SAMMI.
