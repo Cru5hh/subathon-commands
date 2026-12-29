@@ -435,7 +435,7 @@ footer{margin-top:64px;color:var(--muted);font-size:.88rem}
   <h3>Shop</h3>
   <div class="list">
     <div class="row"><div class="cmd"><code>!shop</code></div><div class="desc">Lists what's for sale, with prices and stock.</div></div>
-    <div class="row"><div class="cmd"><code>!spin</code></div><div class="desc">Buys a wheel spin. Spins the subathon wheel.</div></div>
+    <div class="row"><div class="cmd"><code>!spin</code><code>!s</code></div><div class="desc">Buys a wheel spin. Spins the subathon wheel.</div></div>
     <div class="row"><div class="cmd"><code>!buygamba</code></div><div class="desc">Buys a gamba. Win and get double back, lose and it's gone.</div></div>
     <div class="row"><div class="cmd"><code>!buybox</code></div><div class="desc">Buys a mystery box. Opens it for a random prize.</div></div>
     <div class="row"><div class="cmd"><code>!buyboost</code></div><div class="desc">Buys an XP boost. Doubles the XP you earn for 1 hour.</div></div>
@@ -502,7 +502,7 @@ document.addEventListener('click',function(ev){var t0=ev.target;var qh=t0.closes
 if(window.matchMedia)matchMedia('(min-width:700px)').addEventListener('change',function(){try{render(lastRows);tick()}catch(e){}});
 var EYE='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3"/></svg>';
 var ITEMS=[
-{k:"spin",e:"🎡",i:"icons/spin.png",n:"Wheel spin",c:"!spin",d:"Spin the subathon wheel."},
+{k:"spin",e:"🎡",i:"icons/spin.png",n:"Wheel spin",c:"!spin",c2:"!s",d:"Spin the subathon wheel."},
 {k:"revive",e:"💖",base:5,i:"icons/revive.png",n:"Revive",c:"!buyrevive",d:"Brings the subathon back if the timer hits zero."},
 {k:"boost",e:"⚡",base:5,i:"icons/boost.png",n:"XP boost",c:"!buyboost",d:"Doubles the XP you earn for 1 hour."},
 {k:"box",e:"🎁",base:5,i:"icons/box.png",n:"Mystery box",c:"!buybox",d:"A random prize."},
@@ -539,7 +539,7 @@ var st="";var cd={revive:"r",boost:"b",box:"x",gamba:"g"}[it.k];var nd=cd&&m["dr
 var soldout="";if(stock>=0){if(stock===0){soldout='<div class="stock out">Sold out'+(rsa>0?'<br><span class="rs">back in <b data-end="'+rsa+'">--:--</b></span>':'')+'</div>'}else{st='<div class="stock">'+stock+' left</div>'}}
 var up="";var was="";var p=parseFloat(price);
 if(it.base&&p>it.base){was='<s class="was">'+it.base+'</s>';up='<div class="upl"><span class="up">+'+Math.round((p-it.base)/it.base*100)+'%</span>'+(nd>0?'<span class="rs">resets in <b data-end="'+nd+'">--:--</b></span>':'')+'</div>'}
-return '<div class="item'+(stock===0?' sold':'')+'"><div><h2>'+it.n+'</h2>'+''+st+'</div><div class="price">'+(stock===0?soldout:was+esc(price)+''+curHTML(cur)+''+up)+'</div><div class="info"><div class="infoin"><div class="infobody"><div class="infocmd"><code>'+it.c+'</code></div>'+infoFor(it)+'</div></div></div></div>';
+return '<div class="item'+(stock===0?' sold':'')+'"><div><h2>'+it.n+'</h2>'+''+st+'</div><div class="price">'+(stock===0?soldout:was+esc(price)+''+curHTML(cur)+''+up)+'</div><div class="info"><div class="infoin"><div class="infobody"><div class="infocmd"><code>'+it.c+'</code>'+(it.c2?' or <code>'+it.c2+'</code>':'')+'</div>'+infoFor(it)+'</div></div></div></div>';
 });
 var L=document.getElementById("list"),openIdx=[];L.querySelectorAll('.item').forEach(function(e,i){if(e.classList.contains('open'))openIdx.push(i)});
 var two=window.matchMedia&&matchMedia('(min-width:700px)').matches,rest=out.slice(1),body;
