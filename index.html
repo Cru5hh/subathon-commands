@@ -278,7 +278,14 @@ footer{margin-top:64px;color:var(--muted);font-size:.88rem}
 /* locked to dark: repeat dark rules last so they win */
 .feat{background:#2b2721;border:1px solid #403a31;border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.4),0 10px 22px -10px rgba(0,0,0,.6)}
 .feat .item{padding:16px 0 16px}
-.up,.up .up{color:#f2877f}.pchip{color:#f2877f;border-color:#f2877f}.pchip.fixed{color:#7fcf92;border-color:#7fcf92}.tags{display:flex;flex-wrap:wrap;gap:6px 8px;margin-top:6px}.tags .pdet{margin:0}.tags .pdet[open]{flex-basis:100%}.tags .pchip{margin-left:0}
+.up,.up .up{color:#f2877f}.pchip{color:#f2877f;border-color:#f2877f}.pchip.fixed{color:#7fcf92;border-color:#7fcf92}.pchip.neutral{color:var(--accent);border-color:var(--accent)}.pchip.early{color:#c79bff;border-color:#c79bff}.tags{display:flex;flex-wrap:wrap;gap:6px 8px;margin-top:6px}.tags .pdet{margin:0}.tags .pdet[open]{flex-basis:100%}.tags .pchip{margin-left:0}
+/* first-visit tip on the first shop item */
+#list .feat{position:relative}
+#list.tip1 .feat{border-color:var(--accent);animation:tipring 1.8s ease-in-out infinite}
+#list.tip1 .feat::after{content:"Click for more info";position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;border-radius:inherit;background:rgba(18,16,13,.66);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#fff;font-weight:700;font-size:1.15rem;pointer-events:none}
+@media (hover:none){#list.tip1 .feat::after{content:"Tap for more info"}}
+@keyframes tipring{0%,100%{box-shadow:0 0 0 1px var(--accent)}50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--accent) 45%,transparent)}}
+@media (prefers-reduced-motion:reduce){#list.tip1 .feat{animation:none}}
 :is(.shoplist,.col)>.item.open,.feat:has(.item.open){border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
 @media (hover:hover){:is(.shoplist,.col)>.item:hover,.feat:hover{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}}
 .item.open .morelink,.feat:has(.item.open) .morelink{background:var(--accent);border-color:var(--accent);color:#06121f;opacity:1}
@@ -497,7 +504,7 @@ document.querySelectorAll('.row .cmd code').forEach(function(c){var r=c.closest(
    Icons: drop a picture in the "icons" folder with the name shown in i:"..." (png, svg or webp).
    Until the file exists, a plain letter box shows instead. */
 var URL="https://script.google.com/macros/s/AKfycbzEu_y9MNgDO_yz3nnV55hqjN_aRrH1INyyTFI8Ap3VODbEzUYhZvoPXrXN0312_zSH/exec";
-function infoFor(it){var r=document.getElementById('cmd-'+it.c.replace('!',''));var d=r&&r.querySelector('.desc');var tg=function(c,t,x){return '<details class="pdet"><summary class="pchip'+c+'">'+t+'</summary><div class="pnote">'+x+'</div></details>'};var p='<div class="tags">'+((it.k==='revive'||it.k==='boost'||it.k==='box')?tg('','Price increases','This item goes up in price. When it sells out and comes back in stock, it costs more for a certain amount of time, then goes back to its normal price.'):tg(' fixed','Price stable','This price only changes during special events.'))+((it.k==='box'||it.k==='gamba')?tg('','Addictive','This item is based on chance, so please be responsible. You can get tickets for free, so you never have to spend money.'):'')+'</div>';return (it.s?esc(it.s):d?d.innerHTML:esc(it.d||''))+p}
+function infoFor(it){var r=document.getElementById('cmd-'+it.c.replace('!',''));var d=r&&r.querySelector('.desc');var tg=function(c,t,x){return '<details class="pdet"><summary class="pchip'+c+'">'+t+'</summary><div class="pnote">'+x+'</div></details>'};var p='<div class="tags">'+((it.k==='revive'||it.k==='boost'||it.k==='box')?tg('','Price increases','This item goes up in price. When it sells out and comes back in stock, it costs more for a certain amount of time, then goes back to its normal price.'):tg(' fixed','Price stable','This price only changes during special events.'))+((it.k==='box'||it.k==='gamba')?tg('','Addictive','This item is based on chance, so please be responsible. You can get tickets for free, so you never have to spend money.'):'')+(it.k==='revive'?tg(' early','Buy early','You have to buy this before the timer hits zero. You keep it until you need it, but once the timer hits zero, it is too late to buy one.'):'')+(it.k==='boost'?tg(' neutral','Instant','This starts as soon as you buy it and lasts 1 hour, so buy it when you are ready to use it.'):'')+'</div>';return (it.s?esc(it.s):d?d.innerHTML:esc(it.d||''))+p}
 document.addEventListener('click',function(ev){var t0=ev.target;var qh=t0.closest&&t0.closest('#qlist .hasq');if(qh){qh.classList.toggle('open');return}var t=ev.target;if(!t.closest)return;var it=t.closest('#list .item');if(!it||t.closest('a,summary,details'))return;it.classList.toggle('open')});
 if(window.matchMedia)matchMedia('(min-width:700px)').addEventListener('change',function(){try{render(lastRows);tick()}catch(e){}});
 var EYE='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3"/></svg>';
@@ -518,6 +525,13 @@ function setHint(){document.querySelectorAll('#list .item').forEach(function(e,i
 document.addEventListener('mouseover',function(ev){var t=ev.target.closest?ev.target.closest('#list .item'):null;var els=Array.prototype.slice.call(document.querySelectorAll('#list .item'));var i=t?els.indexOf(t):-1;if(i===hovI)return;hovI=i;hintOn=false;clearTimeout(hintT);setHint();if(i>=0&&hintOK())hintT=setTimeout(function(){if(!hintOK())return;hintOn=true;setHint()},2500)});
 var io=null,vis={};
 if(window.matchMedia&&matchMedia('(hover:none)').matches&&window.IntersectionObserver){io=new IntersectionObserver(function(es){es.forEach(function(e){vis[e.target.getAttribute('data-i')]=e.isIntersecting});hintOn=false;hovI=-1;clearTimeout(hintT);setHint();hintT=setTimeout(function(){var k=Object.keys(vis).filter(function(x){return vis[x]}).map(Number).sort(function(a,b){return a-b})[0];if(k!==undefined&&hintOK()){hovI=k;hintOn=true;setHint()}},3000)},{threshold:.95})}
+/* first-visit tip: highlights the first shop item the first TIP_TIMES times someone opens the Shop tab.
+   Goes away when they touch any item, or after TIP_SECS. Add ?tip to the address to always see it. */
+var TIP_TIMES=2,TIP_SECS=8,tipT=null,tipForce=/[?&]tip(=|&|$)/.test(location.search);
+function tipOff(){clearTimeout(tipT);document.getElementById('list').classList.remove('tip1')}
+function tipShow(){var n=0;try{n=parseInt(localStorage.getItem('shopTip'),10)||0}catch(e){return}if(n>=TIP_TIMES&&!tipForce)return;try{localStorage.setItem('shopTip',String(n+1))}catch(e){}document.getElementById('list').classList.add('tip1');clearTimeout(tipT);tipT=setTimeout(tipOff,TIP_SECS*1000)}
+(function(){var sec=document.getElementById('shop'),was=false;function chk(){var on=sec.classList.contains('on');if(on&&!was)tipShow();if(!on)tipOff();was=on}new MutationObserver(chk).observe(sec,{attributes:true,attributeFilter:['class']});chk();
+['click','mouseover'].forEach(function(t){document.addEventListener(t,function(ev){if(ev.target.closest&&ev.target.closest('#list .item'))tipOff()})})})();
 function watchItems(){if(!io)return;vis={};document.querySelectorAll('#list .item').forEach(function(e,i){e.setAttribute('data-i',i);io.observe(e)})}
 /* EXAMPLE DATA SWITCH.
    EXAMPLE_ON = false: everyone sees the real numbers from SAMMI.
