@@ -594,15 +594,27 @@ setHint();watchItems();
 }
 function tick(){var n=Date.now()/1000;document.querySelectorAll('b[data-end]').forEach(function(b){var s=Math.round(parseFloat(b.getAttribute('data-end'))-n);if(s<0)s=0;var d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),c=s%60,z=function(x){return('0'+x).slice(-2)};b.textContent=d>0?d+'d '+h+'h':h>0?h+':'+z(m)+':'+z(c):m+':'+z(c)})}
 setInterval(tick,1000);
+/* live prices. Asks Google once a minute (SAMMI only sends once a minute), and only while the page is being looked at.
+   The last answer is remembered, so people who come back see prices right away. */
+var ASK_EVERY=60000,askTimer=0,askedAt=0,fails=0,asking=false;
+function remember(j){try{if(j)localStorage.setItem('shop',JSON.stringify(j));else return JSON.parse(localStorage.getItem('shop'))}catch(e){return null}}
+function showAll(j){render(j.shop||[]);tick();renderPuzzle(j.puzzle||[])}
+function next(ms){clearTimeout(askTimer);askTimer=setTimeout(load,ms)}
 function load(){
 if(EX){render(exShop());tick();renderPuzzle(EX_CREATURES);document.getElementById("status").textContent="Example data";return}
+if(document.hidden||asking)return;
+asking=true;askedAt=Date.now();
 fetch(URL).then(function(r){return r.json()}).then(function(j){
 if(!j||!j.ok)throw 0;
-render(j.shop||[]);tick();
-renderPuzzle(j.puzzle||[]);
+asking=false;fails=0;showAll(j);remember(j);
 document.getElementById("status").textContent="Last updated "+new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});
-}).catch(function(){document.getElementById("status").textContent="Showing the last known prices. Live update isn't reachable right now, trying again soon."});
+next(ASK_EVERY+Math.random()*5000);
+}).catch(function(){asking=false;fails++;
+document.getElementById("status").textContent=lastRows.length?"Showing the last known prices. Live update isn't reachable right now, trying again soon.":"Loading prices...";
+next(Math.min(ASK_EVERY,3000*Math.pow(2,fails-1))*(.7+Math.random()*.6));
+});
 }
+document.addEventListener('visibilitychange',function(){if(document.hidden)clearTimeout(askTimer);else next(Math.max(0,askedAt+(fails?3000:ASK_EVERY)-Date.now()))});
 
 /* leaderboards show the top TOP_N names, with a button for the rest */
 var TOP_N=10;
@@ -639,7 +651,7 @@ var silver=full.filter(function(r){return r!==win});
 el.innerHTML=goldRow.map(function(r){return row(r,true)}).join("")+(silver.length?'<div class="silvergrp"><div class="sgl">Completed the set</div>'+silver.map(function(r){return row(r,false)}).join("")+'</div>':'')+rest.map(function(r){return row(r,false)}).join("");
 topOnly(el);
 }
-render([]);tick();load();if(!EX)setInterval(load,30000);
+var old=EX?null:remember();if(old)showAll(old);else render([]);tick();load();
 
 /* leaderboard tabs */
 document.querySelectorAll('.tab').forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-tab');document.querySelectorAll('.tab').forEach(function(x){var on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-selected',on)});document.querySelectorAll('.tabpanel').forEach(function(p){p.hidden=p.id!=='tab-'+t})})});
