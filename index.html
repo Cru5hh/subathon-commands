@@ -456,10 +456,10 @@ footer{margin-top:64px;color:var(--muted);font-size:.88rem}
     <div class="row"><div class="cmd"><code>!shop</code></div><div class="desc">Lists what's for sale, with prices and stock.</div></div>
     <div class="row"><div class="cmd"><code>!spin</code><code>!s</code></div><div class="desc">Buys a wheel spin. Spins the subathon wheel. Want 5 to 50 at once? Add a number, like <code>!spin 10</code>. Bulk spins need approval first, and you get your tickets back if it's a no.</div></div>
     <div class="row"><div class="cmd"><code>!buygamba</code></div><div class="desc">Buys a gamba. Win and get 2, lose and get 0.</div></div>
-    <div class="row"><div class="cmd"><code>!buybox</code></div><div class="desc">Buys a mystery box. Opens it for a random prize.</div></div>
+    <div class="row"><div class="cmd"><code>!buybox</code></div><div class="desc">Buys a mystery box. Auto opens for a random prize.</div></div>
     <div class="row"><div class="cmd"><code>!buyboost</code></div><div class="desc">Buys an XP boost. Doubles the XP you earn for 1 hour.</div></div>
     <div class="row"><div class="cmd"><code>!buyrevive</code></div><div class="desc">Buys a revive. Brings the subathon back if the timer hits zero.</div></div>
-    <div class="row"><div class="cmd"><code>!buygiveaway</code></div><div class="desc">Buys a giveaway for chat. Type <b>yes</b> within 10 seconds to confirm. Everyone else enters with <code>!join</code>.</div></div>
+    <div class="row"><div class="cmd"><code>!buygiveaway</code></div><div class="desc">Starts a giveaway with your tickets. Type <b>yes</b> within 10 seconds to confirm. Everyone else enters with <code>!join</code>.</div></div>
     <div class="row"><div class="cmd"><code>!join</code></div><div class="desc">Enters the giveaway that's currently open.</div></div>
   </div>
   </div>
@@ -525,7 +525,7 @@ var ITEMS=[
 {k:"revive",e:"💖",base:5,i:"icons/revive.png",n:"Revive",c:"!buyrevive",d:"Brings the subathon back if the timer hits zero."},
 {k:"boost",e:"⚡",base:5,i:"icons/boost.png",n:"XP boost",c:"!buyboost",d:"Doubles the XP you earn for 1 hour."},
 {k:"box",e:"🎁",base:5,i:"icons/box.png",n:"Mystery box",c:"!buybox",d:"A random prize."},
-{k:"giveaway",e:"🎉",base:50,i:"icons/giveaway.png",n:"Giveaway",c:"!buygiveaway",d:"Start a giveaway for chat.",s:"Starts a giveaway for chat. One random viewer who enters wins the tickets."},
+{k:"giveaway",e:"🎉",base:50,i:"icons/giveaway.png",n:"Giveaway",c:"!buygiveaway",d:"Start a giveaway with your tickets.",s:"Starts a giveaway with your tickets. Random viewers will win some of the tickets."},
 {k:"gamba",e:"🎰",i:"icons/gamba.png",n:"Gamba",c:"!buygamba",d:"Win and get 2 tickets back."}
 ];
 function esc(s){return String(s).replace(/[&<>]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})}
