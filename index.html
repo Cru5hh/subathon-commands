@@ -120,6 +120,9 @@ details.pdet{margin:6px 0 0}
 .totop{display:inline-block;margin-top:18px;font-size:.88rem;color:var(--muted);text-decoration:none}
 .totop:hover{color:var(--accent)}
 /* puzzle */
+#puzlist:not(.all) .over,#xplist:not(.all) .over,#qlist:not(.all) .over{display:none}
+.morebtn{display:block;width:100%;margin:12px 0;padding:11px;font:inherit;font-weight:700;color:var(--accent);background:none;border:1px solid var(--rule);border-radius:10px;cursor:pointer}
+.morebtn[hidden]{display:none}
 .puzlist{margin-top:18px;border-top:1px solid var(--rule)}
 .pz{display:grid;grid-template-columns:1fr auto;gap:2px 16px;align-items:center;padding:13px 0;border-bottom:1px solid var(--rule)}
 .pz h3{font-size:1.02rem;font-weight:700;margin:0}
@@ -601,6 +604,19 @@ document.getElementById("status").textContent="Last updated "+new Date().toLocal
 }).catch(function(){document.getElementById("status").textContent="Showing the last known prices. Live update isn't reachable right now, trying again soon."});
 }
 
+/* leaderboards show the top TOP_N names, with a button for the rest */
+var TOP_N=10;
+function topOnly(el){
+var rows=el.querySelectorAll('.pz,.pod,.lbrow'),id=el.id+'-more',b=document.getElementById(id);
+if(rows.length<=TOP_N){if(b)b.hidden=true;return}
+rows.forEach(function(x,i){x.classList.toggle('over',i>=TOP_N)});
+var g=el.querySelector('.silvergrp');if(g)g.classList.toggle('over',!g.querySelector('.pz:not(.over)'));
+if(!b){b=document.createElement('button');b.type='button';b.id=id;b.className='morebtn';el.insertAdjacentElement('afterend',b);
+b.addEventListener('click',function(){el.classList.toggle('all');label();if(!el.classList.contains('all'))b.scrollIntoView({block:'center'})})}
+function label(){b.textContent=el.classList.contains('all')?'Show top '+TOP_N:'Show all '+el.querySelectorAll('.pz,.pod,.lbrow').length}
+b.hidden=false;label();
+}
+
 /* puzzle: only viewers with at least one piece are sent by the feed.
    Feed row: [name, piece1, piece2, piece3, finishOrder]. finishOrder 1 = the first viewer to finish (grand prize).
    Piece pictures: icons/piece1.png, piece2.png, piece3.png (number circle until they exist). */
@@ -621,6 +637,7 @@ var rest=rows.filter(function(r){return r.h<3}).sort(function(a,b){return b.h-a.
 var goldRow=win?[win]:[];
 var silver=full.filter(function(r){return r!==win});
 el.innerHTML=goldRow.map(function(r){return row(r,true)}).join("")+(silver.length?'<div class="silvergrp"><div class="sgl">Completed the set</div>'+silver.map(function(r){return row(r,false)}).join("")+'</div>':'')+rest.map(function(r){return row(r,false)}).join("");
+topOnly(el);
 }
 render([]);tick();load();if(!EX)setInterval(load,30000);
 
@@ -640,6 +657,7 @@ function hq(r){return listId==='qlist'&&r[2]?' hasq':''}
 var pod=rows.slice(0,3).map(function(r,i){return '<div class="pod p'+(i+1)+hq(r)+'"><span class="rk">'+(i+1)+'</span><span class="nm">'+esc(r[0])+'</span><span class="sc">'+fmt(r)+'</span>'+qinfo(r)+'</div>'}).join('');
 var rest=rows.slice(3).map(function(r,i){return '<div class="lbrow'+hq(r)+'"><span class="rk">'+(i+4)+'</span><span class="nm">'+esc(r[0])+'</span><span class="sc">'+fmt(r)+'</span>'+qinfo(r)+'</div>'}).join('');
 el.innerHTML='<div class="podium">'+pod+'</div>'+(rest?'<div class="board">'+rest+'</div>':'');
+topOnly(el);
 if(!ex)st.textContent='Updates about every 20 minutes. Last checked '+new Date().toLocaleTimeString();
 }
 function loadBoards(){
