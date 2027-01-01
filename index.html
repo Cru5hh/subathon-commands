@@ -583,8 +583,7 @@ var EX=EXAMPLE_ON||/[?&]example(=|&|$)/.test(location.search);
 function exShop(){var n=Date.now()/1000;return [["spin",5,"tickets",-1],["revive",9,"gems",1],["boost",5,"tickets",0],["box",7,"tickets",3],["giveaway",50,"tickets",5],["gamba",1,"tickets",19],["drr",n+11*60+30],["drx",n+23*60],["rsb",n+95]]}
 var EX_CREATURES=[["CoolSurvivor", 2, 1, 1, 1], ["MoriMaster", 1, 2, 1, 2], ["Hatch_Hunter", 3, 1, 1, 3], ["GenRusher99", 2, 2, 0, 0], ["TotemTina", 1, 1, 1, 4], ["LockerLarry", 1, 1, 0, 0], ["PalletPete", 2, 0, 0, 0], ["BloodpointBen", 1, 0, 1, 0], ["FlashlightFay", 0, 2, 0, 0], ["SaveTheDay", 1, 0, 0, 0], ["UnhookedUri", 0, 0, 1, 0], ["WraithWatcher", 0, 1, 0, 0]];
 var EX_XP=[["CoolSurvivor", 48200, 32], ["MoriMaster", 37513, 25], ["Hatch_Hunter", 28027, 18], ["GenRusher99", 23463, 15], ["TotemTina", 17199, 11], ["LockerLarry", 14042, 9], ["PalletPete", 11034, 7], ["BloodpointBen", 8059, 5], ["FlashlightFay", 6538, 4], ["SaveTheDay", 4751, 3], ["UnhookedUri", 3791, 2], ["WraithWatcher", 2777, 1], ["Sprint_Burst", 2044, 1], ["DeadHardDan", 1627, 1], ["BorrowedTimeBo", 1413, 1], ["DecisiveDee", 1048, 1], ["KindredKai", 796, 1], ["SelfCareSam", 663, 1], ["PigPatrol", 590, 1], ["HuntressHana", 486, 1]];
-var EX_QUEST_NAMES=["Hook a survivor", "Finish 3 gens", "Escape the trial", "Save 2 teammates", "Heal a survivor", "Open an exit gate", "Stun the killer", "Cleanse a totem", "Sprint 500m", "Hit a skill check", "Unhook yourself", "Loop a chase 60s", "Use a locker", "Vault 10 windows", "Win a mystery box"];
-var EX_QUESTS=[["CoolSurvivor", 15], ["MoriMaster", 13], ["Hatch_Hunter", 12], ["GenRusher99", 11], ["TotemTina", 9], ["LockerLarry", 8], ["PalletPete", 7], ["BloodpointBen", 6], ["FlashlightFay", 5], ["SaveTheDay", 4], ["UnhookedUri", 3], ["WraithWatcher", 2], ["Sprint_Burst", 1], ["DeadHardDan", 1]];
+var EX_QUESTS=[["CoolSurvivor", 13, "early_chat first_ticket creature giveaway taxed watch1 level shop gamba spin burn watch2 watch3 ?"], ["MoriMaster", 11, "early_chat first_ticket creature giveaway taxed level shop gamba spin burn watch1"], ["Hatch_Hunter", 9, "first_ticket creature giveaway level shop gamba spin burn watch1"], ["TotemTina", 7, "early_chat first_ticket creature spin shop level gamba ?"], ["NoEdNick", 1, "giveaway"]];
 var lastRows=[];
 function render(rows){lastRows=rows;
 var m={};rows.forEach(function(r){m[r[0]]=r});
@@ -609,7 +608,7 @@ setInterval(tick,1000);
    The last answer is remembered, so people who come back see prices right away. */
 var ASK_EVERY=60000,askTimer=0,askedAt=0,fails=0,asking=false;
 function remember(j){try{if(j)localStorage.setItem('shop',JSON.stringify(j));else return JSON.parse(localStorage.getItem('shop'))}catch(e){return null}}
-function showAll(j){render(j.shop||[]);tick();renderPuzzle(j.puzzle||[])}
+function showAll(j){render(j.shop||[]);tick();renderPuzzle(j.puzzle||[]);if(typeof QUEST_LIST!=='undefined'&&QUEST_LIST)showBoards(j)}
 function next(ms){clearTimeout(askTimer);askTimer=setTimeout(load,ms)}
 function ask(u,ms){var c=window.AbortController?new AbortController():null,t=setTimeout(function(){if(c)c.abort()},ms);return fetch(u,c?{signal:c.signal}:{}).then(function(r){return r.json()}).then(function(j){clearTimeout(t);if(!j||!j.ok)throw 0;return j},function(e){clearTimeout(t);throw e})}
 function load(){
@@ -666,15 +665,13 @@ var old=EX?null:remember();if(old)showAll(old);else render([]);tick();load();
 
 /* leaderboard tabs */
 document.querySelectorAll('.tab').forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-tab');document.querySelectorAll('.tab').forEach(function(x){var on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-selected',on)});document.querySelectorAll('.tabpanel').forEach(function(p){p.hidden=p.id!=='tab-'+t})})});
-/* XP and Quests leaderboards: read from a feed. Leave a URL empty until the feed exists; the page then shows "goes live soon".
-   XP feed rows: [name, xp, level]. Quests feed rows: [name, questsDone]. Refreshed about every 20 minutes. */
+/* XP and Quests leaderboards: SAMMI sends them every few minutes, and they come with the shop prices.
+   XP rows: [name, xp, level]. Quest rows: [name, questsDone, "ids of the quests they finished"]. */
 var QUEST_TOTAL=13; /* total number of quests, shown as "done / total" */
-var XP_FEED_URL="";
-var QUEST_FEED_URL="";
-var QUEST_LIST=[["Chat in the first 20 minutes of a stream", 150], ["Get your first ticket", 200], ["Catch a Lil Guy", 200], ["Enter a giveaway", 200], ["Get taxed", 300], ["Watch 6 hours", 300], ["Reach level 3", 350], ["Buy from the shop", 450], ["Do a gamba", 450], ["Spin the wheel", 500], ["Burn a ticket", 650], ["Watch 12 hours", 750], ["Watch 24 hours", 1500]];
+var QUEST_LIST=[["early_chat","Chat in the first 20 minutes of a stream",150], ["first_ticket","Get your first ticket",200], ["creature","Catch a Lil Guy",200], ["giveaway","Enter a giveaway",200], ["taxed","Get taxed",300], ["watch1","Watch 6 hours",300], ["level","Reach level 3",350], ["shop","Buy from the shop",450], ["gamba","Do a gamba",450], ["spin","Spin the wheel",500], ["burn","Burn a ticket",650], ["watch2","Watch 12 hours",750], ["watch3","Watch 24 hours",1500]];
 /* every quest as a checklist: done ones get a gold star, the rest a gray one. */
-function checklist(done){var all=QUEST_LIST.slice();if(done.indexOf('???')>=0)all.push(['???',0]);
-return '<ul class="qcheck">'+all.map(function(q){var d=done.indexOf(q[0])>=0;return '<li class="'+(d?'done':'')+'"><span class="bx" role="img" aria-label="'+(d?'Done':'Not done')+'">'+'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l2.95 6.2 6.8.9-4.98 4.7 1.25 6.75L12 17.45 5.98 20.75l1.25-6.75L2.25 9.3l6.8-.9z"/></svg>'+'</span><span class="qn">'+esc(q[0])+'</span>'+(q[1]?'<span class="qx">'+q[1].toLocaleString()+' XP</span>':'')+'</li>'}).join('')+'</ul>'}
+function checklist(done){var all=QUEST_LIST.slice();if(done.indexOf('?')>=0)all.push(['?','???',0]);
+return '<ul class="qcheck">'+all.map(function(q){var d=done.indexOf(q[0])>=0;return '<li class="'+(d?'done':'')+'"><span class="bx" role="img" aria-label="'+(d?'Done':'Not done')+'">'+'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l2.95 6.2 6.8.9-4.98 4.7 1.25 6.75L12 17.45 5.98 20.75l1.25-6.75L2.25 9.3l6.8-.9z"/></svg>'+'</span><span class="qn">'+esc(q[1])+'</span>'+(q[2]?'<span class="qx">'+q[2].toLocaleString()+' XP</span>':'')+'</li>'}).join('')+'</ul>'}
 function renderBoard(listId,statusId,rows,fmt,ex){
 var el=document.getElementById(listId),st=document.getElementById(statusId);
 if(!rows||!rows.length){el.innerHTML='<p class="lbempty">This leaderboard goes live soon. Check back later.</p>';st.textContent='';return}
@@ -685,16 +682,18 @@ var pod=rows.slice(0,3).map(function(r,i){return '<div class="pod p'+(i+1)+hq(r)
 var rest=rows.slice(3).map(function(r,i){return '<div class="lbrow'+hq(r)+'"><span class="rk">'+(i+4)+'</span><span class="nm">'+esc(r[0])+'</span><span class="sc">'+fmt(r)+'</span>'+qinfo(r)+'</div>'}).join('');
 el.innerHTML='<div class="podium">'+pod+'</div>'+(rest?'<div class="board">'+rest+'</div>':'');
 topOnly(el);
-if(!ex)st.textContent='Updates about every 20 minutes. Last checked '+new Date().toLocaleTimeString();
+st.textContent='';
 }
-function loadBoards(){
-[[XP_FEED_URL,'xplist','xpstatus',function(r){return Number(r[1]).toLocaleString()+' XP'+(r[2]?' · Level '+r[2]:'')}],[QUEST_FEED_URL,'qlist','qstatus',function(r){return r[1]+' / '+QUEST_TOTAL}]].forEach(function(c){
-if(EX){renderBoard(c[1],c[2],c[1]==='xplist'?EX_XP:EX_QUESTS.map(function(r){return [r[0],r[1],EX_QUEST_NAMES.slice(0,r[1])]}),c[3],true);return}
-if(!c[0]){renderBoard(c[1],c[2],[],c[3]);return}
-fetch(c[0]).then(function(r){return r.json()}).then(function(j){renderBoard(c[1],c[2],(j&&j.rows)||[],c[3])}).catch(function(){renderBoard(c[1],c[2],[],c[3])});
+var shown={};
+function showBoards(j){
+[['xplist','xpstatus',j.xp,function(r){return Number(r[1]).toLocaleString()+' XP'+(r[2]?' · Level '+r[2]:'')}],['qlist','qstatus',(j.quests||[]).map(function(r){return [r[0],r[1],String(r[2]||'').split(' ')]}),function(r){return r[1]+' / '+QUEST_TOTAL}]].forEach(function(c){
+var s=JSON.stringify(c[2]||[]);if(shown[c[0]]===s)return;shown[c[0]]=s; /* nothing new: leave it alone */
+var el=document.getElementById(c[0]),open=[].map.call(el.querySelectorAll('.hasq.open .nm'),function(x){return x.textContent});
+renderBoard(c[0],c[1],c[2],c[3]);
+el.querySelectorAll('.hasq .nm').forEach(function(x){if(open.indexOf(x.textContent)>=0)x.closest('.hasq').classList.add('open')});
 });
 }
-loadBoards();setInterval(loadBoards,1200000);
+showBoards(EX?{xp:EX_XP,quests:EX_QUESTS}:old||{});
 </script>
 </body>
 </html>
